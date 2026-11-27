@@ -236,7 +236,7 @@ iframe {
       <select id="layout" aria-label="Макет сайта">
         <option value="mobile">Мобильная версия</option>
         <option value="classic">Текущая веб-версия</option>
-        <option value="concept">Новая веб-версия</option>
+        <option value="desktop-new">Новая веб-версия</option>
       </select>
     </div>
   </main>
@@ -248,7 +248,7 @@ iframe {
   const layouts = new Map([
     ['mobile', { path: '../index.html?view=mobile', width: 440 }],
     ['classic', { path: '../index.html?view=desktop', width: 1280 }],
-    ['concept', { path: '../desktop-new.html', width: 1280 }]
+    ['desktop-new', { path: '../desktop-new.html', width: 1280 }]
   ]);
   let mode;
   let appearance;
