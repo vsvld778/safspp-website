@@ -1,17 +1,15 @@
 (() => {
-  const labels = {
-    ru: ['Личный кабинет', 'Скоро'],
-    en: ['My account', 'Soon'],
-    tg: ['Ҳисоби шахсӣ', 'Ба наздикӣ'],
-    uz: ['Shaxsiy kabinet', 'Tez kunda'],
-    kk: ['Жеке кабинет', 'Жақында'],
-    ky: ['Жеке кабинет', 'Жакында'],
-    be: ['Асабісты кабінет', 'Хутка'],
-    hi: ['मेरा खाता', 'जल्द ही']
+  const names = {
+    ru: 'Личный кабинет',
+    en: 'My account',
+    tg: 'Ҳисоби шахсӣ',
+    uz: 'Shaxsiy kabinet',
+    kk: 'Жеке кабинет',
+    ky: 'Жеке кабинет',
+    be: 'Асабісты кабінет',
+    hi: 'मेरा खाता'
   };
-  for (const [language, [account, soon]] of Object.entries(labels)) {
-    const catalogue = window.SAF_LOCALES[language];
-    catalogue.portalCabinet = account;
-    catalogue.portalCabinetSoon = soon;
+  for (const [language, name] of Object.entries(names)) {
+    window.SAF_LOCALES[language].portalCabinet = name;
   }
 })();

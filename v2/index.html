@@ -8,23 +8,15 @@
 <meta name="theme-color" content="#faf8f2">
 <link rel="icon" type="image/webp" href="assets/logo-mark.webp">
 <script src="assets/theme.js"></script>
-<script src="assets/choose-layout.js?v=account-soon"></script>
+<script src="assets/choose-layout.js?v=account-paused"></script>
 <noscript><link rel="stylesheet" href="assets/classic-before.css"><link rel="stylesheet" href="assets/theme.css"><link rel="stylesheet" href="assets/classic-after.css"></noscript>
 <style>
 .header button.portal-cabinet:disabled {
-  flex-direction: column;
-  gap: 2px;
-  padding-block: 5px;
   cursor: default;
   background: #14495b;
-  color: white;
+  color: #fff;
   opacity: 1;
   -webkit-text-fill-color: currentColor;
-}
-.header .portal-cabinet .account-soon {
-  font-size: .75rem;
-  font-weight: 500;
-  line-height: 1.15;
 }
 </style>
 </head>
@@ -35,7 +27,7 @@
 <div class="header-identity"><a class="brand" href="#home" aria-label="САФСПП — главная"><img src="assets/logo-mark.webp" alt="" width="46" height="46"><span class="brand-name" data-i18n-skip><span class="brand-line">Среднеазиатский Фонд</span>
 <span class="brand-line">Социально-Правовой</span>
 <span class="brand-line">Поддержки</span></span></a></div>
-<button type="button" class="portal-cabinet" disabled><span class="account-label">Личный кабинет</span> <small class="account-soon">Скоро</small></button>
+<button type="button" class="portal-cabinet" disabled>Личный кабинет</button>
 <div class="language-picker"><div class="language-flags" role="group" aria-label="Язык сайта"><button type="button" class="language-flag" data-language="ru" lang="ru" aria-label="Русский" title="Русский" aria-pressed="true" data-i18n-skip><span aria-hidden="true">🇷🇺</span></button><button type="button" class="language-flag" data-language="en" lang="en" aria-label="English" title="English" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇬🇧</span></button><button type="button" class="language-flag" data-language="tg" lang="tg" aria-label="Тоҷикӣ" title="Тоҷикӣ" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇹🇯</span></button><button type="button" class="language-flag" data-language="uz" lang="uz" aria-label="O‘zbekcha" title="O‘zbekcha" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇺🇿</span></button><button type="button" class="language-flag" data-language="kk" lang="kk" aria-label="Қазақша" title="Қазақша" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇰🇿</span></button><button type="button" class="language-flag" data-language="ky" lang="ky" aria-label="Кыргызча" title="Кыргызча" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇰🇬</span></button><button type="button" class="language-flag" data-language="be" lang="be" aria-label="Беларуская" title="Беларуская" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇧🇾</span></button><button type="button" class="language-flag" data-language="hi" lang="hi" aria-label="हिन्दी" title="हिन्दी" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇮🇳</span></button></div><button type="button" class="theme-toggle" data-theme-open data-i18n-skip hidden aria-label="Оформление" aria-haspopup="dialog"></button></div>
 <button type="button" class="menu-toggle" aria-label="Меню" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="navigation" aria-label="Главное меню"><a href="#help">Нужна помощь</a><a href="#guides">Памятки</a><a href="#about">О программе</a><a href="#employers">Работодателям</a><a href="#partners">Партнёрам</a></nav>
