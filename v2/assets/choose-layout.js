@@ -8,15 +8,16 @@
       "assets/v2-base.css",
       "assets/v2-home.css",
       "assets/v2-details.css",
-      "assets/v2-shell.css"
+      "assets/v2-shell.css?v=account-soon"
     ],
     "scripts": [
       "assets/content.js",
+      "assets/account-labels.js",
       "assets/public-pages.js",
       "assets/v2-details.js",
       "assets/v2-library.js",
       "assets/v2-home.js",
-      "assets/v2-shell.js",
+      "assets/v2-shell.js?v=account-soon",
       "assets/start.js"
     ]
   },
@@ -28,6 +29,7 @@
     ],
     "scripts": [
       "assets/content.js",
+      "assets/account-labels.js",
       "assets/classic-site.js"
     ]
   }
