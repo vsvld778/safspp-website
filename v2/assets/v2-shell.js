@@ -10,7 +10,7 @@ function initV2Shell() {
   const i18n = window.SAF_I18N;
   const icon = (path, extra = '') => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ' + extra + '>' + path + '</svg>';
   const external = icon('<path d="M6 18 18 6M8 6h10v10"/>');
-  const person = icon('<circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.6-4 3.4-6.3 7.5-6.3s6.9 2.3 7.5 6.3"/>', 'class="v2-account-person"');
+  const person = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.6-4 3.4-6.3 7.5-6.3s6.9 2.3 7.5 6.3"/></svg>';
   const down = icon('<path d="m6 9 6 6 6-6"/>');
   const menuIcon = icon('<path d="M4 7h16M4 12h16M4 17h16"/>', 'class="v2-menu-lines"');
   const closeIcon = icon('<path d="m5 5 14 14M19 5 5 19"/>', 'class="v2-menu-close"');
@@ -20,7 +20,7 @@ function initV2Shell() {
   const workerLinks = [['#help','Подобрать помощь'], mainLinks[1], ['#prearrival', 'Помощь до приезда'], ['#contacts', 'Помощь и полезные контакты']];
   const partnerLinks = [['#partners', 'Партнёрам'], ['#employers', 'Работодателям'], ['#staffing', 'Кадровым агентствам'], ['#cooperate/ngo', 'Организациям помощи'], ['#cooperate/fund/legal', 'Поддержать бесплатную помощь']];
   const menuGroup = (title, items) => '<div class="v2-shell-group"><p>' + title + '</p>' + items.map(link).join('') + '</div>';
-  const accountButton = (className, symbol = '') => '<button type="button" class="' + className + '" disabled>' + symbol + '<span>Личный кабинет</span></button>';
+  const accountButton = className => '<button type="button" class="' + className + '" aria-label="Личный кабинет" disabled>' + person + '</button>';
 
   const header = document.createElement('header');
   header.id = 'v2-header';
@@ -30,7 +30,7 @@ function initV2Shell() {
     '<div class="v2-header-tools">' +
     '<div class="v2-language"><button type="button" class="v2-shell-control v2-language-toggle" aria-controls="v2-languages" aria-expanded="false" data-i18n-skip><span class="v2-flag" aria-hidden="true"></span>' + down + '</button>' +
     '<div id="v2-languages" class="v2-language-panel" role="group" aria-label="Язык сайта" hidden></div></div>' +
-    accountButton('v2-header-account', person) +
+    accountButton('v2-header-account') +
     '<button type="button" class="v2-shell-control v2-menu-toggle" aria-label="Меню" aria-controls="navigation" aria-expanded="false">' + menuIcon + closeIcon + '<span>Меню</span></button></div></div>' +
     '<nav class="v2-site-menu" id="navigation" aria-label="Меню" hidden><div class="v2-shell-wrap v2-menu-content">' +
     menuGroup('Нужна помощь', workerLinks) +

@@ -8,16 +8,16 @@
       "assets/v2-base.css",
       "assets/v2-home.css",
       "assets/v2-details.css",
-      "assets/v2-shell.css?v=account-paused"
+      "assets/v2-shell.css?v=account-icon"
     ],
     "scripts": [
       "assets/content.js",
-      "assets/account-labels.js?v=account-paused",
+      "assets/account-labels.js?v=account-icon",
       "assets/public-pages.js",
       "assets/v2-details.js",
       "assets/v2-library.js",
       "assets/v2-home.js",
-      "assets/v2-shell.js?v=account-paused",
+      "assets/v2-shell.js?v=account-icon",
       "assets/start.js"
     ]
   },
@@ -29,7 +29,7 @@
     ],
     "scripts": [
       "assets/content.js",
-      "assets/account-labels.js?v=account-paused",
+      "assets/account-labels.js?v=account-icon",
       "assets/classic-site.js"
     ]
   }
