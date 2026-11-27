@@ -1,0 +1,157 @@
+.v2-detail {
+  --detail-accent: var(--v2-teal, #14655b);
+  --detail-paper: #fffef9;
+  --detail-pad: clamp(18px, 3.8vw, 48px);
+  --detail-paper-ink: #20392d;
+  --detail-paper-secondary: #435447;
+  --detail-rule: #b5c5b7;
+  --detail-paper-accent: #4a6052;
+  --detail-selection: #ebf2ea;
+  --detail-mat: #e6ebe2;
+  --detail-shadow: #d7ded3;
+  padding-top: clamp(22px, 4vw, 54px);
+  padding-bottom: clamp(52px, 6vw, 90px);
+  color: var(--v2-ink);
+  overflow-wrap: anywhere;
+}
+.v2-detail-intro {
+  padding-bottom: clamp(19px, 3vw, 38px);
+  border-bottom: 1px solid var(--v2-line);
+}
+.v2-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  color: var(--detail-accent);
+  font-size: .94rem;
+  text-decoration: none;
+}
+.v2-detail-back:hover { text-decoration: underline; }
+.v2-detail h1 {
+  font-family: var(--v2-serif, Georgia, serif);
+  font-weight: 400;
+  color: var(--v2-ink);
+  max-width: 20ch;
+  margin: clamp(13px, 2vw, 24px) 0 15px;
+  font-size: clamp(2.05rem, 5.3vw, 4.35rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.v2-detail-summary {
+  max-width: 62ch;
+  margin: 0;
+  font-size: clamp(1.06rem, 1.65vw, 1.33rem);
+  line-height: 1.55;
+}
+.v2-detail-date { margin: 17px 0 0; font-size: .87rem; color: var(--v2-muted); }
+.v2-detail-date time { font-variant-numeric: tabular-nums; }
+.v2-detail-layout { display: grid; gap: clamp(32px, 5vw, 74px); padding-top: clamp(27px, 3.6vw, 48px); align-items: start; }
+.v2-detail-layout > * { min-width: 0; }
+.v2-detail-prose { max-width: 74ch; }
+.v2-detail-prose section + section { margin-top: clamp(30px, 4vw, 48px); }
+.v2-detail-prose h2, .v2-detail-next h2 {
+  color: var(--v2-ink);
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  line-height: 1.16;
+  margin: 0 0 17px;
+  letter-spacing: -.035em;
+}
+.v2-detail-prose p, .v2-detail-prose li { line-height: 1.68; }
+.v2-detail-prose > section > p { font-size: clamp(1rem, 1.55vw, 1.15rem); margin: 0; }
+.v2-detail-steps { list-style: decimal-leading-zero; margin: 0 0 0 2.55em; padding: 0; }
+.v2-detail-steps li { padding: 0 0 14px .4em; margin-bottom: 14px; border-bottom: 1px solid var(--v2-line); }
+.v2-detail-steps li:last-child { margin-bottom: 0; }
+.v2-detail-steps li::marker { font: 600 .91rem/1 ui-monospace, monospace; color: var(--detail-accent); }
+.v2-detail-materials { list-style: disc; padding: 0 0 0 1.3em; margin: 0; }
+.v2-detail-materials li { padding-left: .35em; margin-bottom: 9px; }
+.v2-detail-materials li::marker { color: var(--detail-accent); }
+.v2-detail-prose .v2-detail-source { border-top: 1px solid var(--v2-line); padding: 21px 0 0; }
+.v2-detail-prose .v2-detail-source h2 { font-size: 1.02rem; margin-bottom: 7px; }
+.v2-detail-source a, .v2-detail-related a { color: var(--v2-teal); }
+.v2-detail-source a { text-underline-offset: .22em; font-weight: 600; }
+.v2-detail-prose .v2-detail-source p { font-size: .9rem; color: var(--v2-muted); margin-top: 9px; }
+.v2-detail-next {
+  background: var(--v2-tint);
+  color: var(--v2-ink);
+  border-top: 3px solid var(--detail-accent);
+  padding: clamp(19px, 2.5vw, 32px);
+}
+.v2-detail-next h2 { font-size: clamp(1.3rem, 1.75vw, 1.55rem); }
+.v2-detail-next p { margin: 0 0 18px; }
+.v2-detail-next .button { max-width: 100%; white-space: normal; text-align: start; }
+.v2-detail-related { border-top: 1px solid var(--v2-line); margin-top: 22px; padding-top: 15px; }
+.v2-detail-related > span { display: block; font-size: .83rem; color: var(--v2-muted); }
+.v2-detail-related a { display: block; margin-top: 4px; font-weight: 600; }
+.v2-contract-example {
+  position: relative;
+  background: var(--detail-mat);
+  padding: var(--detail-pad);
+  border-radius: 3px;
+  border: 1px solid var(--v2-line);
+}
+.v2-contract-sheet {
+  position: relative;
+  padding: clamp(17px, 3vw, 36px);
+  background: var(--detail-paper);
+  border: 1px solid var(--detail-rule);
+  box-shadow: 3px 4px 0 var(--detail-shadow);
+  color: var(--detail-paper-ink);
+}
+.v2-contract-label {
+  display: inline-block;
+  margin: 0 0 11px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--detail-paper-accent);
+  color: var(--detail-paper-accent);
+  font: 600 .76rem/1.25 ui-monospace, monospace;
+  letter-spacing: .045em;
+}
+.v2-contract-sheet h3 {
+  font: 500 clamp(1.48rem, 2.8vw, 2.15rem)/1.12 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.035em;
+  color: var(--detail-paper-ink);
+  margin: 0 0 8px;
+}
+.v2-contract-sheet .v2-contract-prompt { font-size: .93rem; line-height: 1.48; margin: 0 0 20px; color: var(--detail-paper-secondary); }
+.v2-contract-lines details { border: 0; border-bottom: 1px solid var(--detail-rule); border-radius: 0; background: none; padding: 0; margin: 0; }
+.v2-contract-lines details:first-child { border-top: 1px solid var(--detail-rule); }
+.v2-contract-lines summary {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  color: var(--detail-paper-ink);
+  padding: 10px 5px;
+  cursor: pointer;
+  list-style: none;
+}
+.v2-contract-lines summary::-webkit-details-marker { display: none; }
+.v2-contract-lines summary::before, .v2-contract-lines summary::after { content: none; }
+.v2-contract-lines summary > span { min-width: 0; }
+.v2-contract-lines summary strong { display: block; font-size: .95rem; line-height: 1.28; font-weight: 650; }
+.v2-contract-value { display: block; color: var(--detail-paper-secondary); font-size: .93rem; margin-top: 3px; line-height: 1.3; }
+.v2-contract-lines summary i { width: 9px; height: 9px; margin-inline-end: 3px; flex: 0 0 9px; border: solid var(--detail-paper-accent); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.v2-contract-lines summary:hover, .v2-contract-lines details[open] summary { background: var(--detail-selection); }
+.v2-contract-lines details[open] summary i { transform: rotate(225deg); }
+.v2-contract-lines details p { padding: 8px 10px 13px; margin: 0; font-size: .94rem; line-height: 1.6; color: var(--detail-paper-ink); }
+@media (min-width: 810px) {
+  .v2-detail-layout { grid-template-columns: minmax(0, 1fr) minmax(220px, .46fr); }
+}
+@media (max-width: 375px) {
+  .v2-contract-example { padding: 9px; }
+  .v2-contract-sheet { padding: 14px; }
+}
+
+html[data-theme="dark"] .v2-detail {
+  --detail-paper: #243931;
+  --detail-paper-ink: #eff5ea;
+  --detail-paper-secondary: #cfdbd0;
+  --detail-paper-accent: #acd0b8;
+  --detail-rule: #697d70;
+  --detail-selection: #304e40;
+  --detail-mat: #172a24;
+  --detail-shadow: #12201a;
+}

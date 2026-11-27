@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мобильный просмотр — Мост поддержки</title>
+  <link rel="icon" href="assets/logo-mark.webp">
+  <style>
+    * {box-sizing:border-box} body {margin:0;background:#e1e6dd;color:#173a35;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .toolbar {display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:8px 16px;background:#f7f8f3;border-bottom:1px solid #c5cec3}
+    label {display:flex;align-items:center;gap:8px} select,a {font:inherit;color:#174d43}
+    select {min-height:44px;background:white;border:1px solid #aab9ae;border-radius:6px;padding:4px 6px} a {display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+    .stage {padding:12px;display:grid;justify-items:center}
+    iframe {background:#f8f7ef;width:390px;max-width:100%;height:min(844px,calc(100dvh - 85px));border:0;outline:1px solid #aab9ae;border-radius:6px;box-shadow:0 5px 22px #183c2a12}
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <label for="width">Экран телефона <select id="width"><option value="320">320 px</option><option value="360">360 px</option><option value="390" selected>390 px</option><option value="430">430 px</option></select></label>
+    <a href="index.html?view=mobile" id="full">На всю ширину</a>
+  </div>
+  <div class="stage"><iframe title="Рабочий прототип «Мост поддержки»"></iframe></div>
+  <script>
+    const frame = document.querySelector('iframe');
+    const size = document.getElementById('width');
+    const full = document.getElementById('full');
+    if (window.matchMedia('(max-width: 480px)').matches) {
+      location.replace('index.html?view=mobile' + location.hash);
+    } else {
+      frame.src = 'index.html?view=mobile' + location.hash;
+      size.addEventListener('change', () => { frame.style.width = size.value + 'px'; });
+      frame.addEventListener('load', () => {
+        const sync = () => {
+          try { full.href = 'index.html?view=mobile' + frame.contentWindow.location.hash; } catch (_) { full.href = 'index.html?view=mobile'; }
+        };
+        sync();
+        try { frame.contentWindow.addEventListener('hashchange', sync); } catch (_) {}
+      });
+    }
+  </script>
+</body>
+</html>
