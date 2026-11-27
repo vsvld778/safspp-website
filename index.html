@@ -710,7 +710,7 @@ dialog { border: 1px solid #cbd5bd; border-radius: 24px 24px 8px 8px; background
     const sheet = document.createElement("link");
     sheet.id = "migrantmost-mobile-style";
     sheet.rel = "stylesheet";
-    sheet.href = "/assets/mobile-v2-ae92607d6e48/mobile.css";
+    sheet.href = "/assets/mobile-v2-9667f7d6480f/mobile.css";
     sheet.setAttribute("blocking", "render");
     document.head.append(sheet);
   }
@@ -718,6 +718,10 @@ dialog { border: 1px solid #cbd5bd; border-radius: 24px 24px 8px 8px; background
 </script>
 <style>
 .header button.portal-cabinet:disabled {
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0;
   cursor: default;
   background: #14495b;
   color: #fff;
@@ -1276,7 +1280,7 @@ window.addEventListener('hashchange',route);route();
   if (document.documentElement.dataset.publicLayout === "mobile") {
     const script = document.createElement("script");
     if (nonce) script.nonce = nonce;
-    script.src = "/assets/mobile-v2-ae92607d6e48/mobile.js";
+    script.src = "/assets/mobile-v2-9667f7d6480f/mobile.js";
     script.addEventListener("error", startClassic, { once: true });
     script.addEventListener("load", () => classic.remove(), { once: true });
     current.before(script);
