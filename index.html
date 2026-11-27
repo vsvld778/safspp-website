@@ -710,7 +710,7 @@ dialog { border: 1px solid #cbd5bd; border-radius: 24px 24px 8px 8px; background
     const sheet = document.createElement("link");
     sheet.id = "migrantmost-mobile-style";
     sheet.rel = "stylesheet";
-    sheet.href = "/assets/mobile-v2-6645efb2e9c3/mobile.css";
+    sheet.href = "/assets/mobile-v2-ae92607d6e48/mobile.css";
     sheet.setAttribute("blocking", "render");
     document.head.append(sheet);
   }
@@ -718,19 +718,11 @@ dialog { border: 1px solid #cbd5bd; border-radius: 24px 24px 8px 8px; background
 </script>
 <style>
 .header button.portal-cabinet:disabled {
-  flex-direction: column;
-  gap: 2px;
-  padding-block: 5px;
   cursor: default;
   background: #14495b;
-  color: white;
+  color: #fff;
   opacity: 1;
   -webkit-text-fill-color: currentColor;
-}
-.header .portal-cabinet .account-soon {
-  font-size: .75rem;
-  font-weight: 500;
-  line-height: 1.15;
 }
 </style>
 </head>
@@ -1005,20 +997,18 @@ window.SAF_LOCALES={"ru":{"s001":"САФСПП — поддержка трудо
 </script>
 <script>
 (() => {
-  const labels = {
-    ru: ['Личный кабинет', 'Скоро'],
-    en: ['My account', 'Soon'],
-    tg: ['Ҳисоби шахсӣ', 'Ба наздикӣ'],
-    uz: ['Shaxsiy kabinet', 'Tez kunda'],
-    kk: ['Жеке кабинет', 'Жақында'],
-    ky: ['Жеке кабинет', 'Жакында'],
-    be: ['Асабісты кабінет', 'Хутка'],
-    hi: ['मेरा खाता', 'जल्द ही']
+  const names = {
+    ru: 'Личный кабинет',
+    en: 'My account',
+    tg: 'Ҳисоби шахсӣ',
+    uz: 'Shaxsiy kabinet',
+    kk: 'Жеке кабинет',
+    ky: 'Жеке кабинет',
+    be: 'Асабісты кабінет',
+    hi: 'मेरा खाता'
   };
-  for (const [language, [account, soon]] of Object.entries(labels)) {
-    const catalogue = window.SAF_LOCALES[language];
-    catalogue.portalCabinet = account;
-    catalogue.portalCabinetSoon = soon;
+  for (const [language, name] of Object.entries(names)) {
+    window.SAF_LOCALES[language].portalCabinet = name;
   }
 })();
 </script>
@@ -1286,7 +1276,7 @@ window.addEventListener('hashchange',route);route();
   if (document.documentElement.dataset.publicLayout === "mobile") {
     const script = document.createElement("script");
     if (nonce) script.nonce = nonce;
-    script.src = "/assets/mobile-v2-6645efb2e9c3/mobile.js";
+    script.src = "/assets/mobile-v2-ae92607d6e48/mobile.js";
     script.addEventListener("error", startClassic, { once: true });
     script.addEventListener("load", () => classic.remove(), { once: true });
     current.before(script);
