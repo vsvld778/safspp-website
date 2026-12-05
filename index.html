@@ -701,6 +701,61 @@ dialog { border: 1px solid #cbd5bd; border-radius: 24px 24px 8px 8px; background
 @media(max-width:560px){.partner-invitation{padding:30px 0}.partner-invitation-actions{flex-direction:column;align-items:stretch}.partner-invitation-actions .button{text-align:center}.partner-crosslink{padding:23px 20px}.partner-crosslink h2,.partner-contact h2{font-size:27px}.partner-contact .partner-inline-link{margin:18px 0 0;display:flex}.partner-text-links{flex-direction:column;gap:12px}.cooperation-layout .form-actions{align-items:stretch}}
 
 </style><link rel="stylesheet" href="assets/theme.css">
+<style id="language-disclosure-style">
+.language-disclosure { position: relative; flex: none; }
+.language-trigger {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 56px; height: 44px; padding: 0 9px; cursor: pointer;
+  background: var(--ms-theme-panel, #fffdf7); color: var(--text);
+  border: 1px solid var(--ms-theme-line, #bdcbbf); border-radius: 12px;
+}
+.language-trigger::after {
+  content: ""; width: 6px; height: 6px; margin-top: -3px;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.language-trigger[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: 3px; }
+.language-trigger:hover, .language-trigger[aria-expanded="true"] { border-color: var(--emerald); }
+.language-trigger:focus-visible { outline: 3px solid var(--garnet); outline-offset: 3px; }
+.header .language-disclosure .language-glyph {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 23px; line-height: 1;
+}
+.language-options {
+  position: absolute; z-index: 5; top: calc(100% + 6px); right: 0;
+  width: min(300px, calc(100vw - 32px)); box-sizing: border-box;
+  max-height: 53vh; max-height: 53dvh; overflow-y: auto; overscroll-behavior: contain;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 6px;
+  border: 1px solid var(--ms-theme-line, #bdcbbf); border-radius: 14px;
+  background: var(--ms-theme-panel, #fffdf7); color: var(--text); box-shadow: 0 8px 28px #123b3529;
+}
+.language-options[hidden] { display: none; }
+.header .language-options .language-flag {
+  display: flex; align-items: center; justify-content: flex-start; gap: 7px;
+  width: 100%; min-width: 0; min-height: 44px; height: auto; padding: 6px 8px;
+  border: 1px solid transparent; border-radius: 8px; box-shadow: none;
+  background: transparent; color: var(--text); font-family: inherit;
+  font-size: 14px; font-weight: 500; line-height: 1.25; text-align: start;
+}
+.header .language-options .language-flag:hover { background: var(--soft); }
+.header .language-options .language-flag[aria-pressed="true"] {
+  background: var(--ms-theme-selected, #e9f1e9); border-color: var(--emerald); font-weight: 700;
+}
+.header .language-options .language-flag:focus-visible { outline-offset: -2px; }
+@media (max-width: 539px) {
+  .header .header-row > .language-picker { width: auto; padding: 0; justify-self: start; }
+  .language-options { right: auto; left: 0; }
+}
+@media (min-width: 540px) and (max-width: 900px) {
+  .header .shell.header-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .header .header-row > .language-picker { grid-column: 2; grid-row: 1; width: auto; padding: 0; }
+  .header .header-row > .portal-cabinet { grid-column: 3; }
+  .header .header-row > #navigation { grid-row: 2; }
+}
+@media (min-width: 540px) and (max-width: 720px) {
+  .header .shell.header-row { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+  .header .header-row > .menu-toggle { grid-column: 4; grid-row: 1; }
+}
+</style>
 <style>
 .header button.portal-cabinet:disabled {
   width: 44px;
@@ -722,7 +777,20 @@ dialog { border: 1px solid #cbd5bd; border-radius: 24px 24px 8px 8px; background
 <div class="header-identity"><a class="brand" href="#home" aria-label="САФСПП — главная"><img src="assets/logo-mark.webp" alt="" width="46" height="46"><span class="brand-name" data-i18n-skip><span class="brand-line">Среднеазиатский Фонд</span>
 <span class="brand-line">Социально-Правовой</span>
 <span class="brand-line">Поддержки</span></span></a></div>
-<div class="language-picker"><div class="language-flags" role="group" aria-label="Язык сайта"><button type="button" class="language-flag" data-language="ru" lang="ru" aria-label="Русский" title="Русский" aria-pressed="true" data-i18n-skip><span aria-hidden="true">🇷🇺</span></button><button type="button" class="language-flag" data-language="en" lang="en" aria-label="English" title="English" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇬🇧</span></button><button type="button" class="language-flag" data-language="tg" lang="tg" aria-label="Тоҷикӣ" title="Тоҷикӣ" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇹🇯</span></button><button type="button" class="language-flag" data-language="uz" lang="uz" aria-label="O‘zbekcha" title="O‘zbekcha" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇺🇿</span></button><button type="button" class="language-flag" data-language="kk" lang="kk" aria-label="Қазақша" title="Қазақша" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇰🇿</span></button><button type="button" class="language-flag" data-language="ky" lang="ky" aria-label="Кыргызча" title="Кыргызча" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇰🇬</span></button><button type="button" class="language-flag" data-language="be" lang="be" aria-label="Беларуская" title="Беларуская" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇧🇾</span></button><button type="button" class="language-flag" data-language="hi" lang="hi" aria-label="हिन्दी" title="हिन्दी" aria-pressed="false" data-i18n-skip><span aria-hidden="true">🇮🇳</span></button></div><button type="button" class="theme-toggle" data-theme-open data-i18n-skip hidden aria-label="Оформление" aria-haspopup="dialog"></button></div>
+<div class="language-picker">
+  <div class="language-disclosure" data-language-switch>
+    <button type="button" class="language-trigger" aria-controls="language-options" aria-expanded="false" aria-label="Язык сайта: Русский" data-i18n-skip><span class="language-glyph" aria-hidden="true">🇷🇺</span></button>
+    <div id="language-options" class="language-options" role="group" aria-label="Язык сайта" hidden>
+      <button type="button" class="language-flag" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="true" data-i18n-skip><span class="language-glyph" aria-hidden="true">🇷🇺</span>Русский</button>
+      <button type="button" class="language-flag" data-language="en" lang="en" aria-label="English" aria-pressed="false" data-i18n-skip><span class="language-glyph" aria-hidden="true">🇬🇧</span>English</button>
+      <button type="button" class="language-flag" data-language="tg" lang="tg" aria-label="Тоҷикӣ" aria-pressed="false" data-i18n-skip><span class="language-glyph" aria-hidden="true">🇹🇯</span>Тоҷикӣ</button>
+      <button type="button" class="language-flag" data-language="uz" lang="uz" aria-label="O‘zbekcha" aria-pressed="false" data-i18n-skip><span class="language-glyph" aria-hidden="true">🇺🇿</span>O‘zbekcha</button>
+      <button type="button" class="language-flag" data-language="kk" lang="kk" aria-label="Қазақша" aria-pressed="false" data-i18n-skip><span class="language-glyph" aria-hidden="true">🇰🇿</span>Қазақша</button>
+      <button type="button" class="language-flag" data-language="ky" lang="ky" aria-label="Кыргызча" aria-pressed="false" data-i18n-skip><span class="language-glyph" aria-hidden="true">🇰🇬</span>Кыргызча</button>
+      <button type="button" class="language-flag" data-language="be" lang="be" aria-label="Беларуская" aria-pressed="false" data-i18n-skip><span class="language-glyph" aria-hidden="true">🇧🇾</span>Беларуская</button>
+      <button type="button" class="language-flag" data-language="hi" lang="hi" aria-label="हिन्दी" aria-pressed="false" data-i18n-skip><span class="language-glyph" aria-hidden="true">🇮🇳</span>हिन्दी</button>
+    </div>
+  </div><button type="button" class="theme-toggle" data-theme-open data-i18n-skip hidden aria-label="Оформление" aria-haspopup="dialog"></button></div>
 <button type="button" class="menu-toggle" aria-label="Меню" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="navigation" aria-label="Главное меню"><a href="#help">Нужна помощь</a><a href="#guides">Памятки</a><a href="#about">О программе</a><a href="#employers">Работодателям</a><a href="#partners">Партнёрам</a></nav>
 </div></header>
@@ -1040,11 +1108,75 @@ window.SAF_LOCALES={"ru":{"s001":"САФСПП — поддержка трудо
  const brandLines={"ru":["Среднеазиатский Фонд","Социально-Правовой","Поддержки"],"en":["Central Asian Foundation","for Social and Legal","Support"],"tg":["Фонди Осиёи Марказии","дастгирии иҷтимоӣ","ва ҳуқуқӣ"],"uz":["O‘rta Osiyo","ijtimoiy-huquqiy","qo‘llab-quvvatlash fondi"],"kk":["Орта Азиялық","Әлеуметтік-Құқықтық","Қолдау Қоры"],"ky":["Орто Азиялык","Социалдык-Укуктук","Колдоо Фонду"],"be":["Сярэднеазіяцкі фонд","сацыяльна-прававой","падтрымкі"],"hi":["मध्य एशियाई","सामाजिक एवं कानूनी","सहायता फाउंडेशन"]};
  function renderBrand(){for(const element of document.querySelectorAll(".brand-name")){element.replaceChildren();brandLines[language].forEach((line,index)=>{if(index)element.append(document.createTextNode("\n"));const span=document.createElement("span");span.className="brand-line";span.textContent=line;element.append(span)})}}
  function initialize(onChange){
-  const buttons=[...document.querySelectorAll('.language-flag')];
-  const description=document.querySelector('meta[name="description"]'),descriptionSource=description?.content;
-  const apply=()=>{document.documentElement.lang=language;for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.language===language));translateTree(document.body);renderBrand();if(description)description.content=t(descriptionSource)};
-  const setLanguage=(next,trigger)=>{if(!supported.includes(next))return;if(next===language){trigger?.focus();return}language=next;try{localStorage.setItem(storageKey,language)}catch(_){}apply();onChange();trigger?.focus()};
-  for(const button of buttons)button.addEventListener('click',()=>setLanguage(button.dataset.language,button));
+  const picker = document.querySelector('.language-disclosure');
+  const trigger = picker.querySelector('.language-trigger');
+  const options = picker.querySelector('.language-options');
+  const buttons = [...options.querySelectorAll('.language-flag')];
+  const description = document.querySelector('meta[name="description"]');
+  const descriptionSource = description?.content;
+
+  function apply() {
+    document.documentElement.lang = language;
+    for (const button of buttons) {
+      const selected = button.dataset.language === language;
+      button.setAttribute('aria-pressed', String(selected));
+      if (selected) {
+        const glyph = button.querySelector('.language-glyph').textContent;
+        const name = button.getAttribute('aria-label');
+        trigger.querySelector('.language-glyph').textContent = glyph;
+        trigger.setAttribute('aria-label', t('Язык сайта') + ': ' + name);
+        trigger.title = trigger.getAttribute('aria-label');
+      }
+    }
+    translateTree(document.body);
+    renderBrand();
+    if (description) description.content = t(descriptionSource);
+  }
+  function setOpen(open) {
+    options.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+  }
+  trigger.addEventListener('click', () => setOpen(options.hidden));
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const next = button.dataset.language;
+      if (supported.includes(next) && next !== language) {
+        language = next;
+        try { localStorage.setItem(storageKey, language); } catch (_) {}
+        apply();
+        onChange();
+      }
+      setOpen(false);
+      trigger.focus({preventScroll:true});
+    });
+  }
+  picker.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !options.hidden) {
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(false);
+      trigger.focus();
+      return;
+    }
+    if (event.target === trigger && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
+      event.preventDefault();
+      setOpen(true);
+      options.querySelector('[aria-pressed="true"]').focus();
+      return;
+    }
+    const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-2, ArrowDown:2}[event.key];
+    if (options.contains(event.target) && step) {
+      event.preventDefault();
+      buttons[(buttons.indexOf(event.target) + step + buttons.length) % buttons.length].focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!options.hidden && !picker.contains(event.target)) setOpen(false);
+  });
+  picker.addEventListener('focusout', event => {
+    if (event.relatedTarget && !picker.contains(event.relatedTarget)) setOpen(false);
+  });
+  window.addEventListener('hashchange', () => setOpen(false));
   apply();
  }
  window.SAF_I18N={t,translateTree,localizeData,initialize,get language(){return language}};
@@ -1235,7 +1367,7 @@ document.addEventListener('keydown',event=>{
  }
 });
 document.addEventListener('click',event=>{
- if(menuToggle.getAttribute('aria-expanded')==='true'&&!event.target.closest('.header'))setNavigationOpen(false);
+ if(menuToggle.getAttribute('aria-expanded')==='true'&&(!event.target.closest('.header')||event.target.closest('.language-trigger')))setNavigationOpen(false);
 });
 window.addEventListener('hashchange',()=>setNavigationOpen(false));
 mobileNavigation.addEventListener('change',()=>{
