@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /static/
+Disallow: /portal/
+
+Sitemap: https://migrantmost.ru/sitemap.xml
