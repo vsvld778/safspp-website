@@ -786,6 +786,135 @@ dialog { border: 1px solid #cbd5bd; border-radius: 24px 24px 8px 8px; background
 @media(max-width:560px){.header .brand-name{font-size:16px;max-width:150px}.header .brand img{flex-shrink:0}}
 @media(max-width:375px){.header .brand-name{font-size:14px;max-width:124px}}
 </style>
+<link rel="canonical" href="https://migrantmost.ru/">
+<style id="site-layout">
+/* The public page and the portal share the theme, not the page layout. */
+html { --field-line:#687f76; --step:#88601f; scroll-padding-top:104px; }
+html[data-theme="dark"] { --field-line:#86a79d; --step:#e5c181; }
+html .p-format .p-number{color:var(--step)}
+html body main :is(select,input,textarea,.select-text){border-color:var(--field-line)}
+html body main :is(select,input,textarea):hover{border-color:var(--blue)}
+html body main .button.button-outline{border-color:var(--blue);border-width:1.5px}
+html body main .button.button-outline:hover{background:var(--pale);color:var(--navy)}
+html[data-theme="dark"] body main .button.button-outline:hover{color:var(--text);background:#26474a}
+html[data-theme="dark"] main :is(.issue-card,.guide-card,.form-panel,.p-project,.organization-card,.contact-card,.p-card,.p-format,.cta-box){border-color:#506d6e}
+html[data-theme="dark"] main :is(.issue-card,.guide-card):is(:hover,:focus-visible){border-color:var(--blue);background:#213d3f}
+html[data-theme="dark"] main .guide-card{border-top-color:var(--gold)}
+html[data-theme="dark"] .header #navigation {background:transparent}
+main :is(input,textarea,select,button,a,summary){scroll-margin-block:14px}
+main .select-box{display:grid;position:relative;min-width:0;width:100%;margin:0}
+main .select-box select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;z-index:1}
+main .select-box .select-text{
+  display:flex;align-items:center;min-height:48px;padding:11px 36px 11px 14px;position:relative;
+  font:400 16px/1.5 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere;white-space:normal;
+  border:1px solid var(--field-line);border-radius:6px;color:var(--text);background:#fffef9;margin:0
+}
+html[data-theme="dark"] main .select-box .select-text{background:#142426}
+main .select-text:after{content:"";position:absolute;right:16px;top:calc(50% - 6px);width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+main .select-box select:focus-visible+.select-text{outline:3px solid var(--garnet);outline-offset:3px}
+main .select-box select:hover+.select-text{border-color:var(--blue)}
+main .field-example{display:block;color:var(--muted);font:400 14px/1.4 "Segoe UI",Arial,sans-serif;margin:6px 0 0}
+main .field-example[hidden]{display:none}
+@media (forced-colors:active){
+ main .select-box select{position:static;opacity:1}
+ main .select-box .select-text{display:none}
+}
+.header .header-row .portal-cabinet:disabled{background:transparent;color:var(--muted);border:1px solid var(--line);width:44px;min-width:44px;height:44px;min-height:44px;padding:0;cursor:default}
+.header .header-row .header-identity .brand{max-width:none;min-height:44px}
+.header .header-row .header-identity .brand img{height:44px;width:44px;flex-basis:44px}
+.header .shell.header-row{padding-block:9px;min-height:0;gap:8px 14px}
+@media(min-width:721px){
+ .header .shell.header-row{grid-template-columns:minmax(0,1fr) auto auto}
+ .header .header-row>.language-picker{grid-column:2;grid-row:1;justify-self:end}
+ .header .header-row>#navigation{grid-column:1/-1;grid-row:2;justify-content:flex-start;align-items:center;padding-top:6px;gap:4px 24px}
+ .header .header-row>#navigation a{padding:5px 0;line-height:1.3}
+}
+@media(min-width:1180px){
+ .header .shell.header-row{grid-template-columns:auto minmax(0,1fr) auto auto;gap:18px}
+ .header .header-row>#navigation{grid-column:2;grid-row:1;justify-content:center;padding:0;border:0;gap:4px 20px;flex-wrap:wrap}
+ .header .header-row>.language-picker{grid-column:3}
+ .header .header-row>.portal-cabinet{grid-column:4}
+}
+@media(max-width:720px){
+ html{scroll-padding-top:72px}
+ .launch-note{display:none}
+ .header .shell.header-row{width:calc(100% - 24px);grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px 6px;padding-block:8px}
+ .header .header-row .header-identity .brand{display:flex;gap:7px;align-items:center}
+ .header .header-row .header-identity .brand img{width:34px;height:34px;flex-basis:34px}
+ .header .header-identity .brand-name{font-size:clamp(14px,3.8vw,17px);max-width:100%;line-height:1.16;overflow-wrap:anywhere}
+ .header .header-row>.language-picker{grid-row:1;grid-column:2;margin:0;padding:0;gap:6px;justify-self:end;width:auto}
+ .header .header-row .language-trigger{padding:6px;gap:6px;min-width:48px;width:48px;border-radius:10px}
+ .header .header-row .language-trigger .language-glyph{font-size:20px}
+ .header .header-row>.portal-cabinet{grid-row:1;grid-column:3}
+ .header .header-row>.menu-toggle{grid-row:1;grid-column:4;background:var(--soft)}
+ .header .header-row>.portal-cabinet,.header .header-row>.menu-toggle,.header .header-row [data-theme-open]{border-radius:10px}
+ .header .header-row>#navigation{grid-column:1/-1;grid-row:2;max-height:calc(100dvh - 86px);overflow-y:auto;overscroll-behavior:contain}
+ .header .header-row .language-options{left:auto;right:-145px}
+ .hero.hero-people{padding:22px 0 18px}
+ .hero-people .hero-grid .hero-kicker{font-size:12px;line-height:1.4;margin:0 0 11px}
+ .hero-people .hero-grid .hero-programme-name h1{font-size:clamp(32px,10.6vw,51px);line-height:1.07;overflow-wrap:anywhere}
+ .hero-people .hero-grid .hero-tagline{font-size:clamp(14px,4.1vw,18px);line-height:1.35;margin-top:8px}
+ .hero-people .hero-tagline span{white-space:normal}
+ .hero-people .hero-grid .hero-art{margin-top:16px}
+ .hero-people .hero-programme-intro{margin-top:14px}
+ .hero-people .hero-programme-intro .programme-full-name{font-size:16px;margin:0 0 5px;line-height:1.35}
+ .hero-people .hero-programme-intro .programme-audience{font-size:15px;line-height:1.45;margin:0}
+ .hero-people .hero-grid .hero-actions{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:8px;margin-top:16px}
+ .hero-people .hero-grid .hero-actions .button{width:100%;min-width:0;padding:12px 6px;font-size:clamp(14px,3.8vw,16px);min-height:48px;line-height:1.3;white-space:normal}
+ .hero-people .hero-grid .hero-small{margin-top:6px;font-size:14px}
+ .hero-small>a{display:inline-flex;align-items:center;min-height:44px}
+ .hero-people .hero-small span{display:none}
+ .home-issues.section{padding:28px 0 34px}
+ .home-issues .section-top{margin:0 0 20px}
+ .home-issues .section-top h2{margin-bottom:6px}
+ .home-issues .issue-grid{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+ main .home-issues .issue-grid .issue-card{
+   display:grid;grid-template-columns:40px minmax(0,1fr) 12px;align-items:center;gap:12px;
+   background:transparent;border:0;border-bottom:1px solid var(--line);padding:14px 2px;box-shadow:none;border-radius:0;min-height:72px
+ }
+ .home-issues .issue-grid .issue-card svg{margin:0;width:38px;height:38px}
+ .home-issues .issue-grid .issue-card h3{margin:0;line-height:1.3;font-size:17px}
+ .home-issues .issue-grid .issue-card p{display:none}
+ .home-issues .issue-grid .issue-card:after{content:"";display:block;width:8px;height:8px;transform:rotate(-45deg);border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue)}
+ .home-guides .guide-list{grid-template-columns:1fr;gap:12px}
+ .home-guides .guide-card{padding:18px;min-height:0}
+ .home-guides .guide-card .type{display:none}
+ .home-guides .guide-card h3{font-size:24px;margin:0 0 8px}
+ .home-guides .guide-card .read{margin-top:12px}
+ main .section{padding-block:32px}
+ .joint-home{padding-block:32px}
+ .joint-home .joint-heading{margin-bottom:14px}
+ #detail-dialog .dialog-content{padding:20px}
+ #detail-dialog #dialog-title{font-size:clamp(20px,6.35vw,30px);line-height:1.18;hyphens:auto;text-wrap:pretty}
+ #detail-dialog .dialog-bar{padding:8px 16px}
+ .ms-theme-dialog .ms-theme-options{display:grid;grid-template-columns:1fr;gap:9px}
+ .ms-theme-dialog .ms-theme-options .ms-theme-option{display:grid;grid-template-columns:54px minmax(0,1fr) 24px;gap:12px;align-items:center;padding:10px 12px;border-radius:14px}
+ .ms-theme-dialog .ms-theme-option .ms-theme-preview{display:flex;gap:4px;width:54px;height:58px;padding:6px;border-radius:8px}
+ .ms-theme-dialog .ms-theme-preview .ms-preview-top{height:3px}
+ .ms-theme-dialog .ms-theme-preview .ms-preview-hero{height:18px}
+ .ms-theme-dialog .ms-theme-preview .ms-preview-cards{height:10px;gap:3px}
+ .ms-theme-dialog .ms-theme-preview .ms-preview-nav{height:4px}
+ .ms-theme-dialog .ms-theme-option .ms-theme-option-label{font-size:15px;justify-content:start;text-align:start;min-height:0;line-height:1.3}
+ .ms-theme-dialog .ms-theme-note{font-size:13px;margin:14px 0}
+}
+@media(max-width:355px){
+ .header .shell.header-row{gap:6px 4px}
+ .header .header-row>.language-picker{gap:4px}
+ .header .header-row .language-options{right:-138px}
+ .header .header-row .header-identity .brand-name{display:none}
+ .header .header-row .header-identity .brand img{width:40px;height:40px;flex-basis:40px}
+ .hero-people .hero-grid .hero-actions{grid-row:4}
+ .hero-people .hero-programme-intro{grid-row:5}
+ .form-panel{padding-inline:16px}
+}
+@media(max-width:720px) and (max-height:630px){
+ .ms-theme-dialog{padding:14px}
+ .ms-theme-dialog .ms-theme-options .ms-theme-option{padding:7px 10px}
+ .ms-theme-dialog .ms-theme-heading{margin-bottom:12px}
+ .ms-theme-dialog .ms-theme-option .ms-theme-option-label{font-size:14px}
+}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -1208,35 +1337,119 @@ const countryOptions=['Не указано','Кыргызстан','Узбеки
 const options=(items,selected)=>items.map(x=>`<option value="${esc(x)}"${x===selected?' selected':''}>${esc(x)}</option>`).join('');
 const issueCard=x=>`<a class="issue-card" href="#issue/${esc(x.id)}">${svg(icons[x.id])}<h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></a>`;
 const guideCard=x=>`<a class="guide-card" href="#guide/${esc(x.id)}"><span class="type">Памятка для работника</span><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><span class="read">Читать памятку</span></a>`;
-const pageHeader=(title,desc)=>`<section class="page-header"><div class="shell"><div class="breadcrumb"><a href="#home">Главная</a> / ${esc(t(title))}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div></section>`;
+const pageHeader=(title,desc,section='')=>`<section class="page-header"><div class="shell"><div class="breadcrumb"><a href="#home">Главная</a> / ${section?`<a href="#${section}">${section==="help"?"Нужна помощь":"Памятки"}</a> / `:""}${esc(t(title))}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div></section>`;
 const faqBlock=()=>`<div class="faq">${content.faqs.map(f=>`<details><summary>${esc(f.question)}</summary><p>${esc(f.answer)}${f.source?` <a href="${esc(f.source.url)}" target="_blank" rel="noopener">Официальный источник</a>`:''}</p></details>`).join('')}</div>`;
 const process=()=>`<ol class="steps"><li><div><h3>Выберите тему</h3><p>Укажите тему, регион и удобный язык. Для первого описания достаточно основных обстоятельств.</p></div></li><li><div><h3>Откройте памятку</h3><p>Проверьте, какие документы пригодятся и куда можно обратиться.</p></div></li><li><div><h3>Подготовьте вопрос</h3><p>Скачайте черновик и передайте его выбранному специалисту самостоятельно.</p></div></li></ol>`;
 function jointOrganizations(withRoles=false){return `<div class="joint-organizations" aria-label="Организатор программы"><article class="organization-card"><a class="organization-identity institute-identity" href="https://ieaeu.ru/" target="_blank" rel="noopener noreferrer"><img class="organization-logo" src="assets/institute-eaeu.webp" alt="Логотип Института ЕАЭС" width="1570" height="1002"><h3>АНО «Институт ЕАЭС»</h3></a><p class="organization-role">Инициатор и организатор</p>${withRoles?`<ul class="organization-tasks"><li>Экспертиза и подготовка информационных материалов.</li><li>Обучение координаторов и специалистов.</li><li>Исследования трудовой миграции и предложения по развитию программы.</li></ul>`:`<p>Институт готовит памятки и приглашает экспертов к сотрудничеству.</p>`}<a class="institute-site-link" href="https://ieaeu.ru/" target="_blank" rel="noopener noreferrer"><span>Сайт Института ЕАЭС</span></a><div class="program-contact"><span>По вопросам сотрудничества</span><a href="mailto:info@ieaeu.ru" lang="en" data-i18n-skip>info@ieaeu.ru</a></div></article></div>`}
 function jointHome(){return `<section class="joint-home"><div class="shell"><div class="joint-heading"><div><p class="joint-eyebrow">О программе «Мост поддержки»</p><h2>Первое направление — Кыргызстан</h2></div><div><p>Как сверить условия договора с расчётным листком? Куда обратиться при задержке зарплаты? Выберите тему и посмотрите, с чего начать.</p><a class="joint-detail" href="#about">О программе</a></div></div>${jointOrganizations()}</div></section>`}
 function home(){return `<section class="hero hero-people"><div class="shell hero-grid"><div class="hero-copy"><div class="hero-kicker">Программа АНО «Институт ЕАЭС»</div><div class="hero-programme-name"><h1>Мост поддержки</h1><p class="hero-tagline"><span>Работать в России.</span> <span>Знать свои права.</span></p></div><div class="hero-programme-intro"><p class="programme-full-name">Кыргызстан · Россия</p><p class="programme-audience">Памятки для граждан Кыргызстана и их семей о трудовых правах, документах и жизни в России.</p></div><div class="hero-actions"><a class="button" href="#help">Выбрать ситуацию</a><a class="button button-outline" href="#guides">Памятки</a></div><div class="hero-small"><a href="#prearrival">${ptxt('a_more')}</a><span>Для работников и их семей</span><span>Социально-правовая поддержка</span></div></div><div class="hero-art"><img src="assets/hero-people.webp" alt="Семь представителей разных профессий на фоне бирюзовых и изумрудных арок" width="1672" height="941" fetchpriority="high"></div></div></section>
-${jointHome()}
-<div class="shell"><div class="principles"><div><strong>Понятно</strong>Сложные вопросы — простыми словами</div><div><strong>Бережно</strong>Уважение к человеку и его обстоятельствам</div><div><strong>По существу</strong>Трудовые права, документы и адаптация</div></div></div>
-<section class="section"><div class="shell"><div class="section-top"><h2>С чем нужна помощь?</h2><p>Выберите ситуацию. Внутри — первые шаги и список того, что стоит подготовить.</p></div><div class="issue-grid">${content.issues.map(issueCard).join('')}</div><p class="help-note">Не нашли свой вопрос? <a href="#request">Подготовьте его описание</a> — это поможет на консультации.</p></div></section>
+<section class="section home-issues"><div class="shell"><div class="section-top"><h2>С чем нужна помощь?</h2><p>Выберите ситуацию. Внутри — первые шаги и список того, что стоит подготовить.</p></div><div class="issue-grid">${content.issues.map(issueCard).join('')}</div><p class="help-note">Не нашли свой вопрос? <a href="#request">Подготовьте его описание</a> — это поможет на консультации.</p></div></section>
 ${prearrivalHomeBlock()}
-<section class="section section-soft"><div class="shell split"><div><h2>От первого вопроса<br>к плану действий</h2><p class="section-lead">Объясняем, к кому обратиться, какие документы подготовить и что делать дальше.</p><span class="status">От вопроса к решению</span><p class="notice-inline">Памятки и подготовка черновика на сайте бесплатны. Условия консультации уточните у выбранного специалиста до обращения.</p></div>${process()}</div></section>
-
-<section class="section section-soft"><div class="shell"><div class="section-top"><h2>Полезно знать заранее</h2><a href="#guides">Все памятки</a></div><div class="guide-list">${content.guides.slice(0,3).map(guideCard).join('')}</div></div></section>
+<section class="section section-soft home-guides"><div class="shell"><div class="section-top"><h2>Полезно знать заранее</h2><a href="#guides">Все памятки</a></div><div class="guide-list">${content.guides.slice(0,3).map(guideCard).join('')}</div></div></section>
 <section class="section"><div class="shell split"><div><h2>Вопросы о помощи</h2><p class="section-lead">Кому полезны памятки и как ими пользоваться.</p></div>${faqBlock()}</div></section>
-${partnerHomeBlock()}
-<section class="section" style="padding-top:40px"><div class="shell"><div class="cta-box"><div><h2>Давайте начнём с вашей ситуации</h2><p>Подготовьте короткое описание и сохраните его для консультации. Ваш черновик остаётся у вас.</p></div><a class="button" href="#request">Подготовить черновик</a></div></div></section>`}
-function help(){return pageHeader('Нужна помощь','Выберите вопрос и ознакомьтесь с первыми шагами. Для индивидуального решения потребуется оценка вашей ситуации.')+`<section class="page-section"><div class="shell">${prearrivalHelpBlock()}<div class="filter-bar"><label><span class="field-label">Найти свою ситуацию</span><input id="issue-search" type="search" placeholder="Например, зарплата или договор"></label><label><span class="field-label">Ваше гражданство</span><select id="citizenship">${options(countryOptions,'Не указано')}</select></label></div><div id="citizen-note" class="context-note" role="status" hidden></div><div id="issue-results" class="issue-grid">${content.issues.map(issueCard).join('')}</div><div class="help-note">Материалы носят общий информационный характер. Мы не определяем ваш правовой статус автоматически.</div></div></section>`}
+<section class="section" style="padding-top:0"><div class="shell"><div class="cta-box"><div><h2>Давайте начнём с вашей ситуации</h2><p>Подготовьте короткое описание и сохраните его для консультации. Ваш черновик остаётся у вас.</p><p class="notice-inline">Памятки и подготовка черновика на сайте бесплатны. Условия консультации уточните у выбранного специалиста до обращения.</p></div><a class="button" href="#request">Подготовить черновик</a></div></div></section>
+${jointHome()}
+${partnerHomeBlock()}`}
+function help(){return pageHeader('Нужна помощь','Выберите вопрос и ознакомьтесь с первыми шагами. Для индивидуального решения потребуется оценка вашей ситуации.')+`<section class="page-section"><div class="shell"><div class="filter-bar"><label><span class="field-label">Найти свою ситуацию</span><input id="issue-search" type="search" placeholder="Например, зарплата или договор"></label><label><span class="field-label">Ваше гражданство</span><select id="citizenship">${options(countryOptions,'Не указано')}</select></label></div><div id="citizen-note" class="context-note" role="status" hidden></div><div id="issue-results" class="issue-grid">${content.issues.map(issueCard).join('')}</div>${prearrivalHelpBlock()}<div class="help-note">Материалы носят общий информационный характер. Мы не определяем ваш правовой статус автоматически.</div></div></section>`}
 function guides(){return pageHeader('Памятки для работника','Короткие объяснения, подготовка к консультации и ссылки на официальные источники.')+`<section class="page-section"><div class="shell"><div class="filter-bar"><label><span class="field-label">Поиск по памяткам</span><input id="guide-search" type="search" placeholder="Документы, семья, зарплата…"></label><button class="button button-outline" id="reset-search">Показать все</button></div><p class="filter-count" id="guide-count" role="status" aria-live="polite">${t('Найдено памяток:')} ${content.guides.length}</p><div class="guide-list" id="guide-results">${content.guides.map(guideCard).join('')}</div>${partnerGuidesBlock()}<p class="notice-inline">Материалы подготовлены 15 ноября 2026 года. Перед принятием решения проверяйте актуальные требования по официальным источникам.</p></div></section>`}
 function about(){return pageHeader('О программе «Мост поддержки»','Международная программа социально-правовой поддержки и адаптации трудовых мигрантов в России')+`<section class="page-section"><div class="shell joint-about-intro"><p class="programme-introduction">«Мост поддержки» — инициатива АНО «Институт ЕАЭС» для трудовых мигрантов и их семей. Первое направление — Кыргызстан.</p>${jointOrganizations(true)}</div><div class="shell about-body"><div class="prose"><h2>Почему «Мост поддержки»</h2><p>Соединяем человека с понятной информацией, профессиональной помощью и сообществом. От первого вопроса о работе или документах — к понятному плану действий и более уверенной жизни в России.</p><h2>Наша задача</h2><p>Помогаем трудовым мигрантам в России и их семьям разобраться в своей ситуации, подготовить документы и найти законный способ решения проблемы.</p><p>Первое направление программы — помощь гражданам Кыргызстана в России. Для других стран мы планируем готовить отдельные материалы с учётом действующих правил.</p><h2>Как устроена программа</h2><p>АНО «Институт ЕАЭС» готовит памятки о работе и жизни в России. Первое направление — Кыргызстан.</p><ul><li>Консультации по трудовым вопросам и документам.</li><li>Подготовка к обращению в профильные учреждения.</li><li>Социальная адаптация работников и поддержка семей.</li><li>Обучение специалистов и представителей сообществ.</li><li>Аналитика на основе обезличенной практики.</li></ul><h2>Наши принципы</h2><p><strong>Уважение и ясность.</strong> Объяснять понятным языком и заранее обозначать объём возможной помощи.</p><p><strong>Независимость.</strong> Сотрудничество с работодателями не должно влиять на рассмотрение обращений работников.</p><p><strong>Ответственность.</strong> Публиковать подтверждённые сведения, условия программ и отчётность. Не обещать результат, который зависит от обстоятельств и решений других лиц.</p><h2>Открытость и ответственность</h2><p>Заранее объясняем формат помощи и её границы. Участие партнёров определяется соглашениями, а документы и персональные сведения запрашиваются только по конкретной задаче и согласованному порядку.</p>${prearrivalHelpBlock()}${partnerAboutBlock()}</div><aside class="aside-box"><span class="status">Программа Института ЕАЭС</span><h3 style="margin-top:24px">Концепция программы</h3><p>Цель программы, первое направление и предложения для партнёров.</p><a href="concept.pdf" target="_blank" rel="noopener">Открыть концепцию · PDF на русском</a><a href="#partners">Для партнёров</a><a href="#contacts">Помощь и полезные контакты</a></aside></div></section>`}
 
 function contacts(){return pageHeader('Помощь и полезные контакты','Выберите свою ситуацию, подготовьте вопрос для консультации или воспользуйтесь официальными информационными сервисами.')+`<section class="page-section"><div class="shell"><div class="contact-stack"><article><span class="status">Подготовка к консультации</span><h2 style="font-size:30px;margin-top:24px">Подготовить вопрос для консультации</h2><p>Сохраните описание ситуации в текстовый файл. Это ваш личный черновик. Сайт не отправляет его специалисту.</p><a href="#request" class="button">Подготовить описание</a></article><article><h2 style="font-size:30px">Официальная информация</h2><p>Проверить сведения и найти государственные сервисы можно напрямую:</p><ul><li><a href="https://xn--80akibcicpdbetz7e2g.xn--p1ai/" target="_blank" rel="noopener">Онлайнинспекция.рф — трудовые вопросы</a></li><li><a href="https://eec.eaeunion.org/special_project/eaeu/" target="_blank" rel="noopener">ЕЭК — работа и права граждан ЕАЭС</a></li><li><a href="https://www.migrant.kg/ru/" target="_blank" rel="noopener">Migrant.kg — информация для граждан Кыргызстана</a></li></ul><small>У внешних сервисов свои правила. Обратитесь в нужную организацию напрямую.</small></article>${partnerContactBlock()}</div></div></section>`}
-let draft={topic:'',country:'Не указано',region:'',language:'Русский',stage:'Уже работаю в России',text:''};
-let requestReview=false;
-function requestPage(){return pageHeader('Подготовить черновик','Соберите основные сведения о ситуации в одном месте. Черновик можно сохранить и использовать на консультации.')+`<section class="page-section"><div class="shell form-layout"><div class="form-panel" id="request-panel">${requestReview?reviewHTML():formHTML()}</div><aside class="aside-box"><span class="status">Подготовка к консультации</span><h3 style="margin-top:24px">Это ваш личный черновик</h3><p>Черновик не отправляется. При обновлении или закрытии страницы введённые сведения исчезнут.</p><ul class="checklist"><li>Не нужны паспорт и сканы документов</li><li>Укажите только основные обстоятельства</li><li>Не вводите номера документов и медицинские сведения</li><li>Сохранение файла доступно на следующем шаге</li></ul></aside></div></section>`}
+
+// Keep all personal fields in memory. History contains only an opaque view ID.
+const requestViews=new Map(), cooperationViews=new Map();
+let activeRequest=null, nextRequest=null;
+function emptyDraft(topic,country,prearrival=false){
+ return {topic,country,region:'',language:'Русский',stage:prearrival?'Готовлюсь приехать':'Уже работаю в России',text:''};
+}
+let draft=emptyDraft('',countryOptions[0]), requestReview=false;
+function startRequest(topic,prearrival=false){
+ nextRequest={topic,prearrival};
+ location.hash='request';
+}
+function openRequest(){
+ let id=history.state?.mmViewId ?? history.state?.mmRequestId;
+ if(id==null){
+  id='request-'+(requestViews.size+1);
+  history.replaceState({...history.state,mmRequestId:id},'');
+ }
+ if(activeRequest?.id===id&&!nextRequest)return;
+ if(activeRequest)Object.assign(activeRequest,{draft,review:requestReview});
+ if(!requestViews.has(id)||nextRequest){
+  const {topic='',prearrival=false}=nextRequest||{};
+  const country=typeof getHelpCountry==='function'?getHelpCountry():countryOptions[0];
+  requestViews.set(id,{id,draft:emptyDraft(topic,country,prearrival),prearrival,review:false,variants:new Map()});
+ }
+ nextRequest=null;
+ activeRequest=requestViews.get(id);
+ draft=activeRequest.draft;
+ requestReview=activeRequest.review;
+}
+function readRequest(form){
+ const current=Object.fromEntries(new FormData(form));
+ if(current.topic===draft.topic&&current.country===draft.country){draft=current;return}
+ // Keep unfinished variants separate. A first choice completes the current
+ // form, but replacing an explicit choice never reuses unrelated free text.
+ const key=value=>JSON.stringify([value.topic,value.country]);
+ const previous=activeRequest.variants.get(key(current));
+ const switching=(current.topic!==draft.topic&&draft.topic!=='')||
+                 (current.country!==draft.country&&draft.country!==countryOptions[0]);
+ if(switching)activeRequest.variants.set(key(draft),draft);
+ const preparing=activeRequest.prearrival&&current.topic==='documents';
+ draft=previous||(switching?emptyDraft(current.topic,current.country,preparing):current);
+ if(draft!==current){
+  for(const [name,value] of Object.entries(draft))form.elements.namedItem(name).value=value;
+  form.dispatchEvent(new Event('draftrestored',{bubbles:true}));
+ }
+}
+const draftErrors={
+ ru:['Заполните это поле.','Введите не менее # символов.'],
+ en:['This field is required.','Enter at least # characters.'],
+ tg:['Ин майдонро пур кунед.','Ҳадди ақал # аломат ворид кунед.'],
+ uz:['Bu maydonni to‘ldiring.','Kamida # ta belgi kiriting.'],
+ kk:['Осы өрісті толтырыңыз.','Кемінде # таңба енгізіңіз.'],
+ ky:['Бул талааны толтуруңуз.','Кеминде # белги киргизиңиз.'],
+ be:['Запоўніце гэта поле.','Увядзіце не менш за # сімвалаў.'],
+ hi:['यह फ़ील्ड भरें।','कम से कम # अक्षर लिखें।']
+};
+function bindDraftForm(form,read,preview){
+ function validate(){
+  const [required,short]=draftErrors[I18N.language]||draftErrors.ru;
+  for(const field of form.querySelectorAll('[required]')){
+   const value=field.value.trim();
+   field.setCustomValidity(!value?required:value.length<field.minLength?short.replace('#',field.minLength):'');
+  }
+ }
+ function update(){read(form);validate()}
+ // Recheck programmatically restored values, including after a locale
+ // change. Native minlength covers only user edits in the current DOM.
+ form.noValidate=true;
+ validate();
+ form.addEventListener('input',update);
+ form.addEventListener('change',update);
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  update();
+  if(!form.reportValidity())return;
+  const values=Object.fromEntries(Array.from(new FormData(form),([k,v])=>[k,v.trim()]));
+  preview(values);
+ });
+}
+function focusDraftPanel(id,edit=false){
+ const panel=document.getElementById(id);
+ const heading=panel.querySelector('h2');
+ heading.tabIndex=-1;
+ (edit?panel.querySelector('input,select'):heading).focus({preventScroll:true});
+ const header=document.querySelector('.header');
+ const top=window.scrollY+heading.getBoundingClientRect().top-(header?.offsetHeight||0)-24;
+ window.scrollTo({top:Math.max(top,0),behavior:'instant'});
+}
+function requestPage(){openRequest();return pageHeader('Подготовить черновик','Соберите основные сведения о ситуации в одном месте. Черновик можно сохранить и использовать на консультации.')+`<section class="page-section"><div class="shell form-layout"><div class="form-panel" id="request-panel">${requestReview?reviewHTML():formHTML()}</div><aside class="aside-box"><span class="status">Подготовка к консультации</span><h3 style="margin-top:24px">Это ваш личный черновик</h3><p>Черновик не отправляется. При обновлении или закрытии страницы введённые сведения исчезнут.</p><ul class="checklist"><li>Не нужны паспорт и сканы документов</li><li>Укажите только основные обстоятельства</li><li>Не вводите номера документов и медицинские сведения</li><li>Сохранение файла доступно на следующем шаге</li></ul></aside></div></section>`}
 function formHTML(){return `<h2>Расскажите о вопросе</h2><form id="draft-form"><div class="fields"><label class="field-full"><span class="field-label">Тема вопроса *</span><select name="topic" required><option value="">Выберите тему</option>${content.issues.map(x=>`<option value="${x.id}"${draft.topic===x.id?' selected':''}>${esc(x.title)}</option>`).join('')}<option value="other"${draft.topic==='other'?' selected':''}>Другая ситуация</option></select></label><label><span class="field-label">Гражданство</span><select name="country">${options(countryOptions,draft.country)}</select></label><label><span class="field-label">Регион России</span><input name="region" maxlength="100" placeholder="Например, Московская область" value="${esc(draft.region)}"></label><label><span class="field-label">Удобный язык</span><select name="language">${options(['Русский','Английский','Таджикский','Узбекский','Казахский','Кыргызский','Белорусский','Хинди','Армянский','Другой'],draft.language)}</select><span class="field-hint">Укажите язык, на котором вам удобнее обсудить вопрос.</span></label><label><span class="field-label">Ваша ситуация</span><select name="stage">${options(['Уже работаю в России','Готовлюсь приехать','Ищу работу в России','Завершаю работу и возвращаюсь','Вопрос о члене семьи'],draft.stage)}</select></label><label class="field-full"><span class="field-label">Краткое описание *</span><textarea name="text" maxlength="2000" minlength="15" required placeholder="Что произошло и какой вопрос вы хотите задать? Без ФИО, номеров документов и других чувствительных сведений.">${esc(draft.text)}</textarea><span class="field-hint">От 15 до 2 000 символов. Необязательно указывать работодателя по имени.</span></label></div><div class="form-actions"><button class="button" type="submit">Посмотреть черновик</button></div><p class="form-note">Нажатие кнопки не отправляет обращение. Вы перейдёте к просмотру своего текста.</p></form>`}
 function reviewHTML(){const issue=content.issues.find(x=>x.id===draft.topic);return `<h2>Ваш черновик</h2><div class="success-panel"><h3>Описание подготовлено</h3><p>Оно осталось только в этой вкладке. Для сохранения скачайте текстовый файл.</p></div><dl>${[['Тема',issue?.title||'Другая ситуация'],['Гражданство',draft.country],['Регион',draft.region||t('Не указан'),true],['Язык',draft.language],['Ситуация',draft.stage],['Описание',draft.text,true]].map(([k,v,userText])=>`<div class="review-item"><dt>${k}</dt><dd${userText?' data-i18n-skip':''}>${esc(v)}</dd></div>`).join('')}</dl><div class="form-actions"><button class="button" id="download-draft">Скачать черновик</button><button class="button button-outline" id="edit-draft">Изменить текст</button></div><p class="form-note" id="download-note" aria-live="polite">Это личный черновик. Сохраните его для консультации. Ничего не отправлено.</p>`}
 function sourceBlock(x){return `<div class="dialog-source"><a href="${esc(x.source.url)}" target="_blank" rel="noopener">${esc(x.source.label)}</a><p class="notice-inline">Общая информация, подготовленная 15.11.2026. Индивидуальные действия зависят от обстоятельств и актуальных требований.</p></div>`}
-function renderIssue(id){const x=content.issues.find(i=>i.id===id);if(!x){location.hash='help';return} main.innerHTML=pageHeader(x.title,x.summary)+`<section class="page-section"><div class="shell about-body"><article class="prose"><h2>С чего начать</h2><ol class="steps">${x.steps.map(s=>`<li><div><p style="color:var(--text);font-size:17px">${esc(s)}</p></div></li>`).join('')}</ol><h2>Что подготовить</h2><ul>${x.prepare.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${sourceBlock(x)}</article><aside class="aside-box"><h3>Сохраните вопрос для консультации</h3><p>Опишите основное и подготовьте черновик. Передавайте документы специалисту только по согласованному каналу.</p><button class="button" data-start="${x.id}">Подготовить черновик</button><a href="#help">Все ситуации</a></aside></div></section>`}
-function renderGuide(id){const x=content.guides.find(i=>i.id===id);if(!x){location.hash='guides';return} main.innerHTML=pageHeader(x.title,x.summary)+`<section class="page-section"><div class="shell about-body"><article class="prose"><h2>На что обратить внимание</h2><p style="font-size:19px;line-height:1.8">${esc(x.body)}</p>${sourceBlock(x)}<a class="button button-outline" href="#guides">Вернуться к памяткам</a></article><aside class="aside-box"><h3>Нужен следующий шаг?</h3><p>Выберите свою ситуацию, чтобы увидеть, какие сведения стоит подготовить.</p><a href="#help">Выбрать ситуацию</a></aside></div></section>`}
+function renderIssue(id){const x=content.issues.find(i=>i.id===id);if(!x){location.hash='help';return} main.innerHTML=pageHeader(x.title,x.summary,'help')+`<section class="page-section"><div class="shell about-body"><article class="prose"><h2>С чего начать</h2><ol class="steps">${x.steps.map(s=>`<li><div><p style="color:var(--text);font-size:17px">${esc(s)}</p></div></li>`).join('')}</ol><h2>Что подготовить</h2><ul>${x.prepare.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${sourceBlock(x)}</article><aside class="aside-box"><h3>Сохраните вопрос для консультации</h3><p>Опишите основное и подготовьте черновик. Передавайте документы специалисту только по согласованному каналу.</p><button class="button" data-start="${x.id}">Подготовить черновик</button><a href="#help">Все ситуации</a></aside></div></section>`}
+function renderGuide(id){const x=content.guides.find(i=>i.id===id);if(!x){location.hash='guides';return} main.innerHTML=pageHeader(x.title,x.summary,'guides')+`<section class="page-section"><div class="shell about-body"><article class="prose"><h2>На что обратить внимание</h2><p style="font-size:19px;line-height:1.8">${esc(x.body)}</p>${sourceBlock(x)}<a class="button button-outline" href="#guides">Вернуться к памяткам</a></article><aside class="aside-box"><h3>Нужен следующий шаг?</h3><p>Выберите свою ситуацию, чтобы увидеть, какие сведения стоит подготовить.</p><a href="#help">Выбрать ситуацию</a></aside></div></section>`}
 window.PARTNER_RU={"p_title":"Партнёрам программы «Мост поддержки»","p_intro":"Объединяем усилия организаций, которые поддерживают трудовых мигрантов в России.","p_eyebrow":"Сотрудничество с понятной задачей","p_open_title":"Ваш опыт. Наши общие возможности.","p_open_text":"Консультации, адаптация, обучение и бесплатная помощь. Выберите направление, в котором мы можем работать вместе.","p_propose":"Подготовить предложение","p_employers_link":"Работодателям","p_staffing_link":"Кадровым компаниям","p_audience_title":"Найдите свой формат участия","p_together":"Совместная работа","p_value":"Польза для партнёра","p_choose":"Выбрать направление","p_more":"Подробнее","p_employer_title":"Работодатели","p_employer_work":"Адаптация работников, консультационные дни и разъяснения для кадровых служб.","p_employer_value":"Понятный порядок решения вопросов сотрудников и профилактика трудовых конфликтов.","p_fund_title":"Фонды и корпоративные доноры","p_fund_work":"Целевая поддержка бесплатных консультаций, сопровождения, переводов и выездных приёмов.","p_fund_value":"Конкретный проект с бюджетом, ответственными исполнителями и отчётом.","p_ngo_title":"АНО и центры помощи","p_ngo_work":"Взаимное направление обращений, совместная работа специалистов и обмен материалами.","p_ngo_value":"Дополнительные компетенции и поддержка перегруженных направлений.","p_embassy_title":"Посольства и консульства","p_embassy_work":"Информирование граждан, тематические встречи и согласованный порядок направления вопросов.","p_embassy_value":"Подготовленные обращения и обратная связь о повторяющихся трудностях.","p_diaspora_title":"Диаспоры и национальные объединения","p_diaspora_work":"Обучение координаторов, встречи в сообществах и материалы на родном языке.","p_diaspora_value":"Понятный путь к специалистам для людей, которым вы помогаете.","p_representation_title":"Представительства и миграционные организации","p_representation_work":"Подготовка людей до выезда и продолжение поддержки после приезда в Россию.","p_representation_value":"Связь между организациями в стране происхождения и месте работы человека.","p_staffing_title":"Кадровые и аутстаффинговые компании","p_staffing_work":"Информирование до трудоустройства, адаптация и консультации на протяжении работы.","p_staffing_value":"Согласованные действия агентства, работодателя, принимающей стороны и специалистов.","p_ngo_heading":"Вы уже помогаете мигрантам?","p_ngo_intro":"Подключайте недостающие возможности, сохраняя самостоятельность вашей организации и связь с получателями помощи.","p_ngo_point1":"Направляйте вопросы за пределами своей специализации.","p_ngo_point2":"Проводите совместные приёмы и готовьте заявки на финансирование.","p_ngo_point3":"Участвуйте работой специалистов, переводами или площадкой для встреч.","p_referral_title":"Обращение должно дойти до специалиста","p_referral_text":"Согласуем ответственных и подтверждение приёма. Передача сведений о человеке происходит с надлежащим основанием; общая база получателей помощи не требуется.","p_ngo_cta":"Подготовить предложение о совместной помощи","p_projects_title":"Проекты, которые можно поддержать","p_projects_intro":"Согласуем территорию, объём работы, бюджет и результат. Участие возможно деньгами, услугами или временем специалистов.","p_project_legal_title":"Бесплатное сопровождение","p_project_legal_text":"Работа юристов и переводчиков по обращениям, отобранным по социальным критериям программы.","p_project_legal_result":"Отчёт: объём помощи, выполненные действия и результаты завершённых дел.","p_project_mobile_title":"Выездная приёмная","p_project_mobile_text":"Консультационный день в сообществе, на предприятии или на площадке регионального партнёра.","p_project_mobile_result":"Отчёт: проведённые приёмы, вопросы заявителей и дальнейшее сопровождение.","p_project_coordinator_title":"Координатор сообщества","p_project_coordinator_text":"Подготовка представителей диаспор и НКО к информированию людей и направлению к специалистам.","p_project_coordinator_result":"Отчёт: подготовленные координаторы и принятые специалистами обращения.","p_project_cta":"Выбрать проект","p_start_title":"От знакомства к совместной работе","p_step1_title":"Предложение","p_step1_text":"Расскажите о вашей организации, регионе и интересующей задаче.","p_step2_title":"Согласование","p_step2_text":"Определяем роли, объём помощи, ресурсы и порядок взаимодействия.","p_step3_title":"Совместный проект","p_step3_text":"Назначаем координаторов, выполняем согласованную работу и оцениваем результат.","p_principles_title":"Основа сотрудничества","p_principle1":"Самостоятельность организаций и уважение к их опыту.","p_principle2":"Конфиденциальность обращений и независимость помощи работнику.","p_principle3":"Прозрачные условия финансирования и согласованная отчётность.","p_principle4":"Публичное упоминание партнёра и его вклада — по согласованию.","p_institute_title":"Экспертиза для общей работы","p_institute_text":"АНО «Институт ЕАЭС» организует программу и приглашает специалистов и общественные организации к проверке памяток и проведению встреч.","p_about":"О программе","p_final_title":"Начнём с одной конкретной задачи","p_final_text":"Консультационный день, адаптация работников или поддержка сложных обращений — выберите подходящий первый проект.","e_title":"Работодателям","e_intro":"Помогаем выстроить адаптацию иностранных работников и понятное взаимодействие с сотрудниками.","e_open_title":"Поддержка людей в ежедневной работе","e_open_text":"Выберите отдельное мероприятие или регулярную программу. Задачи, состав специалистов и стоимость для организации согласуются заранее.","e_cta":"Выбрать формат для сотрудников","e_formats_title":"Три формата сотрудничества","e_first_title":"Первые 30 дней","e_first_text":"Вводная встреча, памятки на понятном языке, разъяснение условий труда и консультация после начала работы.","e_day_title":"Консультационный день","e_day_text":"Отдельные встречи с работниками и кадровой службой. По итогам — обезличенный обзор типовых вопросов.","e_regular_title":"Регулярная поддержка","e_regular_text":"Информационные встречи и консультации в согласованном объёме, поддержка адаптации и профилактика конфликтов.","e_inputs_title":"Что согласуем с работодателем","e_input1":"Регион, языки работников, темы и состав участников.","e_input2":"Площадку, время встреч и ответственного координатора.","e_input3":"Объём услуг, финансирование и форму отчёта.","e_outputs_title":"Что получает организация","e_output1":"План адаптации и информационные материалы.","e_output2":"Согласованный порядок направления вопросов специалистам.","e_output3":"Обезличенные выводы и рекомендации по повторяющимся проблемам.","e_independence_title":"Помощь работнику остаётся независимой","e_independence_text":"Финансирование программы не даёт доступа к индивидуальным жалобам сотрудников и не влияет на их рассмотрение. Участие в программе не является сертификатом добросовестности работодателя.","s_title":"Кадровым и аутстаффинговым компаниям","s_intro":"Совместная поддержка иностранных работников: от подготовки к трудоустройству до адаптации на рабочем месте.","s_open_title":"Понятные роли на каждом этапе","s_open_text":"Согласуем взаимодействие агентства, работодателя, принимающей стороны и специалистов программы с учётом реальной модели работы компании.","s_cta":"Подготовить предложение от агентства","s_models_title":"Учитываем формат вашей деятельности","s_recruitment_title":"Подбор персонала","s_recruitment_text":"Совместное информирование кандидатов, разъяснение условий будущей работы и подготовка к обращению за помощью.","s_provision_title":"Предоставление персонала","s_provision_text":"Координация консультаций с работодателем и принимающей стороной, понятные контакты и порядок решения вопросов работников.","s_legal_note":"Для предоставления персонала проверяется правовое основание деятельности; для частного агентства занятости — действующая аккредитация. Участие в программе не заменяет аккредитацию.","s_stages_title":"Где мы можем работать вместе","s_before_title":"До начала работы","s_before_text":"Информационные встречи, памятки и разъяснение ролей участников трудоустройства.","s_onboarding_title":"При выходе на работу","s_onboarding_text":"Адаптация, языковая поддержка и знакомство с порядком обращения за консультацией.","s_support_title":"Во время работы","s_support_text":"Консультационные дни, направление сложных вопросов и обезличенная обратная связь.","s_agree_title":"Что определяем перед началом сотрудничества","s_agree1":"Фактическую роль компании и участников трудовых отношений.","s_agree2":"Географию, языки, объём помощи и ответственных лиц.","s_agree3":"Условия финансирования, обращения работников и обмена информацией.","s_independence_text":"Работник сохраняет возможность обратиться самостоятельно. Передача персональных сведений и доступ партнёров к обращениям определяются отдельно.","p_all_partners":"Все направления партнёрства","s_legal_link":"Правила предоставления персонала · ТК РФ"};
 // The catalogue is prepended to partnership.js. pc(key) is supplied by the site.
 function ptxt(key){return esc(pc(key));}
@@ -1305,11 +1518,18 @@ let cooperationDraft={org:'',type:'',region:'',contact:'',format:'joint',descrip
 let cooperationReview=false,cooperationContext=null;
 function cooperationOptions(values,prefix,selected){return values.map(value=>`<option value="${value}"${value===selected?' selected':''}>${esc(pc(prefix+value))}</option>`).join('');}
 function cooperationPage(type='',format=''){
- const context=type+'/'+format;
+
+ const context=history.state?.mmViewId ?? type+'/'+format;
  if(context!==cooperationContext){
-  if(cooperationTypes.includes(type))cooperationDraft.type=type;
-  cooperationDraft.format=cooperationFormats.includes(format)?format:'joint';
-  cooperationContext=context;cooperationReview=false;
+  if(cooperationContext!==null)cooperationViews.set(cooperationContext,{draft:cooperationDraft,review:cooperationReview});
+  const saved=cooperationViews.get(context);
+  cooperationDraft=saved?.draft||{
+   org:'',region:'',contact:'',description:'',
+   type:cooperationTypes.includes(type)?type:'',
+   format:cooperationFormats.includes(format)?format:'joint'
+  };
+  cooperationContext=context;
+  cooperationReview=saved?.review||false;
  }
  return pageHeader(pc('x_form_title'),pc('x_form_intro'))+`<section class="page-section"><div class="shell form-layout cooperation-layout"><div class="form-panel" id="cooperation-panel">${cooperationReview?cooperationReviewHTML():cooperationFormHTML()}</div><aside class="aside-box cooperation-aside"><span class="status">${esc(pc('x_draft_title'))}</span><p>${esc(pc('x_draft_note'))}</p><p>${esc(pc('x_data_note'))}</p><ol class="cooperation-mini-steps"><li>${esc(pc('x_step_1'))}</li><li>${esc(pc('x_step_2'))}</li><li>${esc(pc('x_step_3'))}</li></ol><a href="#partners">${esc(pc('x_back'))}</a></aside></div></section>`;
 }
@@ -1320,12 +1540,20 @@ function cooperationText(){return [pc('x_form_title'),t('Мост поддерж
 function refreshCooperation(){main.innerHTML=cooperationPage(...location.hash.slice(1).split('/').slice(1,3));I18N.translateTree(main);bindPage();}
 function bindPartnerForm(){
  const form=document.getElementById('cooperation-form');
- if(form){
-  form.addEventListener('input',()=>{cooperationDraft=Object.fromEntries(new FormData(form));});
-  form.addEventListener('change',()=>{cooperationDraft=Object.fromEntries(new FormData(form));});
-  form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;cooperationDraft=Object.fromEntries(new FormData(form));cooperationReview=true;refreshCooperation();main.focus();});
- }
- document.getElementById('cooperation-edit')?.addEventListener('click',()=>{cooperationReview=false;refreshCooperation();document.getElementById('cooperation-org')?.focus();});
+
+ if(form)bindDraftForm(form,
+  panel=>{cooperationDraft=Object.fromEntries(new FormData(panel))},
+  values=>{
+   cooperationDraft=values;
+   cooperationReview=true;
+   refreshCooperation();
+   focusDraftPanel('cooperation-panel');
+  });
+ document.getElementById('cooperation-edit')?.addEventListener('click',()=>{
+  cooperationReview=false;
+  refreshCooperation();
+  focusDraftPanel('cooperation-panel',true);
+ });
  document.getElementById('cooperation-download')?.addEventListener('click',()=>{
   const url=URL.createObjectURL(new Blob(['\uFEFF'+cooperationText()],{type:'text/plain;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='Most-podderzhki-partnership.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -1353,11 +1581,148 @@ function prearrival(){
   <section class="partner-crosslink"><h2>${esc(t('Сотрудничество'))}</h2><p>${ptxt('a_partner_text')}</p><a class="p-text-link" href="#cooperate">${ptxt('a_partner_cta')}</a></section>
  </div></div>`;
 }
-function bindPrearrival(){document.querySelectorAll('[data-prearrival-start]').forEach(button=>button.addEventListener('click',()=>{draft.topic='documents';draft.stage='Готовлюсь приехать';requestReview=false;location.hash='request';}));}
+function bindPrearrival(){document.querySelectorAll('[data-prearrival-start]').forEach(button=>button.addEventListener('click',()=>{startRequest('documents',true);}));}
+
+
+// The same subject is described differently in guides and in everyday speech.
+// Link common phrases to the relevant cards, then search the localised copy too.
+function searchText(value) {
+  return String(value).normalize('NFKC').toLowerCase().replace(/ё/g,'е')
+    .replace(/['‘’ʻʼ`´\u02bb\u02bc\u093c]/gu,'')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
+}
+const searchTopics = [
+  ['salary salary_record', 'зарплата|зарплату|зарплаты|зарплате|зарплатой|зарплатам|заработная плата|заработную плату|оплата труда|невыплата|невыплата зарплаты|не заплатили|не платят|не платят зарплату|задержка зарплаты|задерживают зарплату|не выдали зарплату|оклад|деньги|расчёт|зп|з п|wages|wage|salary|salaries|pay|unpaid|not paid|paycheck|музди меҳнат|маош|музд|ish haqi|ish haqini|maosh|oylik|жалақы|жалақым|еңбекақы|айлық|айлык акы|айлык|эмгек акы|заробак|заробку|зарплата|заробкі|выплаты|वेतन|तनख्वाह|मजदूरी|सैलरी'],
+  ['contract read_contract', 'договор|договоры|договора|договором|договору|трудовой договор|трудового договора|без договора|контракт|трудоустройство|оформление|contract|contracts|employment agreement|agreement|шартнома|қарордод|shartnoma|mehnat shartnomasi|шарт|еңбек шарты|келісімшарт|келишим|эмгек келишими|дагавор|дамова|кантракт|अनुबंध|करार|समझौता'],
+  ['documents before_departure', 'документы|документов|документах|документами|документ|бумаги|паспорт|патент|разрешение на работу|виза|регистрация|миграционная карта|documents|document|paperwork|papers|passport|visa|registration|ҳуҷҷатҳо|ҳуҷҷат|шиноснома|hujjatlar|hujjat|pasport|құжаттар|құжат|құжаттарым|төлқұжат|документтер|документтерим|кагаздар|дакументы|дакумент|пашпарт|दस्तावेज़|दस्तावेजों|कागज़ात|पासपोर्ट'],
+  ['dismissal', 'увольнение|увольнения|увольняют|уволили|уволиться|угрозы|угрожают|давление|сокращение|принуждение|dismissed|dismissal|fired|pressure|threats|аз кор озод|фишор|ishdan bo‘shatish|bosim|жұмыстан шығару|қысым|жумуштан бошотуу|кысым|звальненне|ціск|बर्खास्तगी|दबाव|नौकरी से निकाला'],
+  ['injury workplace_safety', 'травма|травмы|травму|травме|травмировался|производственная травма|пострадал|несчастный случай|безопасность|injury|injuries|injured|accident|safety|осеб|ҷароҳат|jarohat|shikast|жарақат|жарақаттану|жаракат|коопсуздук|траўма|траўмы|чोट|दुर्घटना'],
+  ['family family_preparation', 'семья|семьи|семье|семью|семьёй|семей|дети|детей|ребёнок|ребёнка|ребёнком|школа|детсад|family|families|child|children|kids|оила|кӯдакон|oila|oilam|bolalar|bola|отбасы|отбасым|балалар|үй бүлө|үй бүлөм|балдар|сям’я|сям’і|сям’ёй|дзеці|дзяцей|परिवार|बच्चे|बच्चों'],
+  ['eaeu_work documents', 'гражданство|гражданства|еаэс|citizenship|nationality|eaeu|шаҳрвандӣ|fuqarolik|азаматтық|жарандык|грамадзянства|नागरिकता'],
+  ['before_departure', 'до приезда|до выезда|поездка|переезд|перед поездкой|departure|before travelling|сафар|safar|сапар|саякат|паездка|यात्रा']
+].map(([ids,terms])=>({ids:ids.split(' '), words:terms.split('|').map(searchText)}));
+function searchCards(items, input) {
+  const query = searchText(input);
+  if (!query) return items;
+  const words = query.split(' ').filter(w=>w.length>1);
+  const related = searchTopics.filter(topic=>topic.words.some(term=>
+    term===query || (query.length>=4 && term.startsWith(query))));
+  const ranked = [];
+  for (const card of items) {
+    const title = searchText(card.title);
+    const copy = searchText([title,card.summary,card.body,...(card.steps||[]),...(card.prepare||[])].join(' '));
+    const score = title.includes(query) ? 4 :
+      related.some(topic=>topic.ids.includes(card.id)) ? 3 :
+      copy.includes(query) ? 2 :
+      words.length>1 && words.every(word=>copy.includes(word)) ? 1 : 0;
+    if (score) ranked.push({card,score});
+  }
+  return ranked.sort((a,b)=>b.score-a.score).map(match=>match.card);
+}
+
+// A history entry contains only an opaque number. Discard personal filters on reload.
+const savedViews = new Map();
+let activeView;
+let chosenCountry = 'Не указано';
+function getHelpCountry() {
+  return document.getElementById('citizenship')?.value || chosenCountry;
+}
+if ('scrollRestoration' in history) history.scrollRestoration='manual';
+function beginView(hash) {
+  if (activeView) {
+    activeView.y=window.scrollY;
+    activeView.query=document.querySelector('#issue-search,#guide-search')?.value || '';
+    activeView.country=getHelpCountry();
+  }
+  const id=history.state?.mmViewId;
+  let next=savedViews.get(id);
+  if (!next || next.hash!==hash) {
+    const key=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+    next={hash,y:0,query:'',country:getHelpCountry()};
+    savedViews.set(key,next);
+    if (savedViews.size>80) savedViews.delete(savedViews.keys().next().value);
+    history.replaceState({...history.state,mmViewId:key},'');
+  }
+  activeView=next;
+  chosenCountry=next.country;
+}
+function restoreView(navigated) {
+  const field=document.querySelector('#issue-search,#guide-search');
+  if (field && activeView.query) {
+    field.value=activeView.query;
+    field.dispatchEvent(new Event('input'));
+  }
+  const country=document.getElementById('citizenship');
+  if (country && countryOptions.includes(chosenCountry)) {
+    country.value=chosenCountry;
+    country.dispatchEvent(new Event('change'));
+  }
+  if (navigated) main.focus({preventScroll:true});
+  window.scrollTo({top:activeView.y,behavior:'instant'});
+}
+document.addEventListener('click',event=>{
+  if (event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link=event.target.closest('a[href^="#"]');
+  if (!link || link.target || link.hash!=='#'+(location.hash.slice(1)||'home')) return;
+  event.preventDefault();
+  main.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'instant'});
+});
 
 let lastRoute='';
-function route(){const hash=(location.hash.slice(1)||'home');const [page,id,format]=hash.split('/');document.querySelectorAll('nav a').forEach(a=>{a.removeAttribute('aria-current');if(a.hash==='#'+(['staffing','cooperate'].includes(page)?'partners':page==='prearrival'?'help':page))a.setAttribute('aria-current','page')});if(page==='issue')renderIssue(id);else if(page==='guide')renderGuide(id);else{const pages={home,help,guides,about,partners,employers,staffing,prearrival,contacts,request:requestPage,cooperate:()=>cooperationPage(id,format)};main.innerHTML=(pages[page]||home)()}I18N.translateTree(main);bindPage();document.title=page==='home'?t('Мост поддержки — помощь трудовым мигрантам в России'):(main.querySelector('h1')?.textContent||t('Мост поддержки'))+(['about','partners'].includes(page)?'':' — '+t('Мост поддержки'));if(lastRoute&&lastRoute!==hash){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}lastRoute=hash;}
-function bindPage(){bindPartnerForm();bindPrearrival();const issueSearch=document.getElementById('issue-search');if(issueSearch)issueSearch.addEventListener('input',()=>{const q=issueSearch.value.trim().toLocaleLowerCase(I18N.language);const found=content.issues.filter(x=>(x.title+' '+x.summary+' '+x.steps.join(' ')).toLocaleLowerCase(I18N.language).includes(q));document.getElementById('issue-results').innerHTML=found.length?found.map(issueCard).join(''):`<div class="empty-state"><h3>Не нашли совпадений</h3><p>Попробуйте слово «зарплата», «договор» или <a href="#request">подготовьте описание вопроса</a>.</p></div>`;I18N.translateTree(document.getElementById('issue-results'))});const citizen=document.getElementById('citizenship');if(citizen)citizen.addEventListener('change',()=>{const note=document.getElementById('citizen-note');note.hidden=citizen.value==='Не указано';note.textContent=['Кыргызстан','Казахстан','Армения','Беларусь'].includes(citizen.value)?'Вы выбрали государство ЕАЭС. Для его граждан предусмотрены особенности трудоустройства в России. Другие требования зависят от статуса и ситуации; см. памятку о гражданстве.':citizen.value==='Россия'?'Для граждан России применяются российские правила трудоустройства. Подходящий формат помощи определяется темой вопроса и условиями программы.':'Требования зависят от гражданства и основания пребывания. Участие страны в СНГ, ШОС или БРИКС само по себе не определяет порядок трудоустройства.';I18N.translateTree(note)});const gs=document.getElementById('guide-search');if(gs){const filter=()=>{const q=gs.value.trim().toLocaleLowerCase(I18N.language);const found=content.guides.filter(x=>(x.title+' '+x.summary+' '+x.body).toLocaleLowerCase(I18N.language).includes(q));document.getElementById('guide-count').textContent=t('Найдено памяток:')+' '+found.length;document.getElementById('guide-results').innerHTML=found.length?found.map(guideCard).join(''):'<div class="empty-state"><h3>По этому запросу памяток нет</h3><p>Измените запрос или нажмите «Показать все».</p></div>';I18N.translateTree(document.getElementById('guide-results'))};gs.addEventListener('input',filter);document.getElementById('reset-search').addEventListener('click',()=>{gs.value='';filter();gs.focus()})}document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>{draft.topic=b.dataset.start;requestReview=false;location.hash='request'}));const form=document.getElementById('draft-form');if(form){form.addEventListener('input',()=>{draft=Object.fromEntries(new FormData(form))});form.addEventListener('submit',e=>{e.preventDefault();draft=Object.fromEntries(new FormData(form));requestReview=true;main.innerHTML=requestPage();I18N.translateTree(main);bindPage();main.focus();window.scrollTo({top:0,behavior:'instant'})})}document.getElementById('edit-draft')?.addEventListener('click',()=>{requestReview=false;main.innerHTML=requestPage();I18N.translateTree(main);bindPage();document.querySelector('[name="topic"]').focus()});document.getElementById('download-draft')?.addEventListener('click',downloadDraft);}
+function route(){const hash=(location.hash.slice(1)||'home');const [page,id,format]=hash.split('/');beginView(hash);document.querySelectorAll('nav a').forEach(a=>{a.removeAttribute('aria-current');if(a.hash==='#'+(['staffing','cooperate'].includes(page)?'partners':['prearrival','issue'].includes(page)?'help':page==='guide'?'guides':page))a.setAttribute('aria-current','page')});if(page==='issue')renderIssue(id);else if(page==='guide')renderGuide(id);else{const pages={home,help,guides,about,partners,employers,staffing,prearrival,contacts,request:requestPage,cooperate:()=>cooperationPage(id,format)};main.innerHTML=(pages[page]||home)()}I18N.translateTree(main);bindPage();document.title=page==='home'?t('Мост поддержки — помощь трудовым мигрантам в России'):(main.querySelector('h1')?.textContent||t('Мост поддержки'))+(['about','partners'].includes(page)?'':' — '+t('Мост поддержки'));restoreView(lastRoute&&lastRoute!==hash);lastRoute=hash;}
+// Keep the system picker, including keyboard handling, but allow a multi-line value.
+function fitFields(){
+ const updateSelect=select=>{
+  const label=select.nextElementSibling;
+  const value=select.selectedOptions[0]?.textContent || '';
+  if(label?.classList.contains('select-text') && value!==label.textContent) label.textContent=value;
+ };
+ for(const select of main.querySelectorAll('select')){
+  if(select.closest('.select-box'))continue;
+  const box=document.createElement('span'),label=document.createElement('span');
+  box.className='select-box'; label.className='select-text';
+  label.setAttribute('aria-hidden','true');
+  select.before(box);box.append(select,label);
+  select.addEventListener('change',()=>updateSelect(select));
+  select.addEventListener('input',()=>updateSelect(select));
+  updateSelect(select);
+ }
+ for(const form of main.querySelectorAll('form'))form.addEventListener('draftrestored',()=>{
+   for(const select of form.querySelectorAll('select'))updateSelect(select);
+ });
+ const measure=document.createElement('canvas').getContext('2d');
+ for(const field of main.querySelectorAll('input[placeholder]')){
+  const hint=document.createElement('span'),example=field.placeholder;
+  hint.className='field-example';hint.textContent=example;hint.hidden=true;
+  hint.id=(field.id||field.name)+'-example';field.after(hint);
+  const resize=()=>{
+   const style=getComputedStyle(field);measure.font=style.fontSize+' '+style.fontFamily;
+   const move=measure.measureText(example).width>field.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-6;
+   field.placeholder=move?'':example;
+   hint.hidden=!move;
+   if(move)field.setAttribute('aria-describedby',hint.id);
+   else field.removeAttribute('aria-describedby');
+  };
+  resize();
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(field);
+ }
+}
+
+function bindPage(){fitFields();bindPartnerForm();bindPrearrival();const issueSearch=document.getElementById('issue-search');if(issueSearch)issueSearch.addEventListener('input',()=>{const found=searchCards(content.issues,issueSearch.value);document.getElementById('issue-results').innerHTML=found.length?found.map(issueCard).join(''):`<div class="empty-state"><h3>Не нашли совпадений</h3><p>Попробуйте слово «зарплата», «договор» или <a href="#request">подготовьте описание вопроса</a>.</p></div>`;I18N.translateTree(document.getElementById('issue-results'))});const citizen=document.getElementById('citizenship');if(citizen)citizen.addEventListener('change',()=>{chosenCountry=citizen.value;const note=document.getElementById('citizen-note');note.hidden=citizen.value==='Не указано';note.textContent=['Кыргызстан','Казахстан','Армения','Беларусь'].includes(citizen.value)?'Вы выбрали государство ЕАЭС. Для его граждан предусмотрены особенности трудоустройства в России. Другие требования зависят от статуса и ситуации; см. памятку о гражданстве.':citizen.value==='Россия'?'Для граждан России применяются российские правила трудоустройства. Подходящий формат помощи определяется темой вопроса и условиями программы.':'Требования зависят от гражданства и основания пребывания. Участие страны в СНГ, ШОС или БРИКС само по себе не определяет порядок трудоустройства.';I18N.translateTree(note)});const gs=document.getElementById('guide-search');if(gs){const filter=()=>{const found=searchCards(content.guides,gs.value);document.getElementById('guide-count').textContent=t('Найдено памяток:')+' '+found.length;document.getElementById('guide-results').innerHTML=found.length?found.map(guideCard).join(''):'<div class="empty-state"><h3>По этому запросу памяток нет</h3><p>Измените запрос или нажмите «Показать все».</p></div>';I18N.translateTree(document.getElementById('guide-results'))};gs.addEventListener('input',filter);document.getElementById('reset-search').addEventListener('click',()=>{gs.value='';filter();gs.focus()})}
+document.querySelectorAll('[data-start]').forEach(button=>button.addEventListener('click',()=>startRequest(button.dataset.start)));
+const form=document.getElementById('draft-form');
+function refreshRequest(edit){
+ requestReview=!edit;
+ main.innerHTML=requestPage();
+ I18N.translateTree(main);
+ bindPage();
+ focusDraftPanel('request-panel',edit);
+}
+if(form)bindDraftForm(form,readRequest,values=>{draft=values;refreshRequest(false)});
+document.getElementById('edit-draft')?.addEventListener('click',()=>refreshRequest(true));
+document.getElementById('download-draft')?.addEventListener('click',downloadDraft);
+}
 function downloadDraft(){const issue=content.issues.find(x=>x.id===draft.topic);const text=[t('Черновик обращения для консультации'),t('Мост поддержки'),t('Это личный черновик. Обращение не отправлено.'),'',`${t('Тема')}: ${issue?.title||t('Другая ситуация')}`,`${t('Гражданство')}: ${t(draft.country)}`,`${t('Регион')}: ${draft.region||t('Не указан')}`,`${t('Язык')}: ${t(draft.language)}`,`${t('Ситуация')}: ${t(draft.stage)}`,'',t('Описание')+':',draft.text,'',t('Храните этот файл в месте, недоступном посторонним.')].join('\n');const url=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='most-podderzhki.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('download-note').textContent=t('Черновик готов к скачиванию. Обращение не отправлено.')}
 document.querySelector('[data-privacy]').addEventListener('click',()=>{dialogContent.innerHTML='<div class="dialog-content"><h2 id="dialog-title">О данных и конфиденциальности</h2><p>Форма подготовки создаёт личный черновик в памяти вашей вкладки: введённый текст не отправляется на сервер и не сохраняется после обновления страницы.</p><p>Если вы нажмёте «Скачать черновик», черновик будет скачан на ваше устройство. Не вводите паспортные данные, медицинские сведения, номера документов и другие чувствительные подробности.</p><p>Черновик не передаётся специалистам автоматически. Сайт не использует рекламные счётчики.</p></div>';I18N.translateTree(dialogContent);dialog.showModal()});document.querySelector('.close-button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 const menuToggle=document.querySelector('.menu-toggle');
