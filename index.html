@@ -1637,6 +1637,48 @@ html[lang=hy] .dd-subhead h2,html[lang=hy] .dd-aside h2,html[lang=hy] .dd-tail h
  html[lang=hy] body .header #desk-links>a,html[lang=hy] body .header .more-open{font-size:clamp(13px,1.1vw,16px)}
 }
 
+/* Let long labels size the whole menu and its highlighted row. */
+@media (min-width:861px) {
+  #desk-more {width:max-content;max-width:min(360px, calc(100vw - 48px))}
+  html body .header #desk-more a {max-width:none;white-space:normal;overflow-wrap:anywhere}
+}
+/* Constrain WebKit's transparent picker, leaving the complete visible label wrapped. */
+@media (forced-colors:none) {
+  main .select-box {overflow:hidden;border-radius:6px}
+  main .select-box:focus-within {outline:3px solid var(--garnet);outline-offset:3px}
+  main .select-box select:focus-visible+.select-text {outline:0}
+}
+main .field-label {text-wrap:balance}
+@media (max-width:500px) {
+  html[lang=ky] body main .p-opening h2 {font-size:min(36px,8.4vw)}
+  html[lang=hy] body main .page-header h1 {font-size:min(36px,7.7vw)}
+  html[lang=hy] body main :is(.about-body,.p-process-section,.p-section,.p-principles,.p-ngo-panel) h2 {font-size:min(31px,7.1vw)}
+  html[lang=hy] body main .p-opening h2 {font-size:min(36px,7.7vw)}
+  html[lang=hy] body main :is(.p-exchange,.partner-crosslink) h2 {font-size:clamp(20px,calc(8vw - 5.8px),28px)}
+  html[lang=hy] body main .contact-stack article h2 {font-size:clamp(21px,calc(9vw - 7.6px),30px) !important}
+  html[lang=hy] body main .p-exchange {padding-inline:18px}
+}
+@media (max-width:760px) {
+  html[lang=hy] body main .contact-stack {grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:501px) and (max-width:860px) {
+  html[lang=hy] body main .p-principles h2 {font-size:28px}
+  html[lang=hy] body main .p-exchange h2 {font-size:clamp(23px,3.2vw,26px)}
+  html[lang=hy] body main .contact-stack article h2 {font-size:26px !important}
+  html[lang=hy] body main .guide-list {grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+}
+@media (min-width:801px) and (max-width:900px) {
+  html[lang=hy] body main .about-body .aside-box {padding-inline:18px}
+}
+@media (min-width:801px) and (max-width:1100px) {
+  html[lang=hy] body main .p-exchange h2 {font-size:clamp(25px,3.2vw,31px)}
+  html[lang=hy] body main .aside-box h3 {font-size:19px}
+  html[lang=hy] body main .p-audience h3 {font-size:clamp(16px,1.72vw,18px)}
+  html[lang=hy] body[data-surface=guides] .guide-list .guide-card h3 {font-size:18px}
+  html[lang=hy] body main #cooperation-form .fields {grid-template-columns:minmax(0,1fr)}
+  html[lang=hy] body main #cooperation-form .field-full {grid-column:1/-1}
+}
+
 </style></head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -3994,7 +4036,7 @@ const enhanceReading = (() => {
   ru:['В избранное','В избранном','Скачать памятку','Выполнено','Избранное','Сохранённых материалов пока нет','Откройте памятку или ситуацию и нажмите «В избранное».','По этому запросу в избранном ничего нет.','Скачанный файл можно открыть без интернета.','Скачать не удалось. Откройте страницу в браузере и попробуйте ещё раз.'],
   hy:["Պահել","Պահված է","Ներբեռնել","Կատարված է","Պահվածներ","Դեռ ոչինչ չեք պահել","Բացեք հուշաթերթ կամ իրավիճակ և սեղմեք «Պահել»։","Պահված նյութերում ոչինչ չի գտնվել։","Ներբեռնված ֆայլը կարող եք բացել առանց համացանցի։","Չհաջողվեց ներբեռնել։ Էջը բացեք դիտարկիչում և նորից փորձեք։"],
   be:['У абранае','У абраным','Спампаваць','Выканана','Абранае','Пакуль нічога не захавана','Адкрыйце памятку або сітуацыю і націсніце «У абранае».','У абраным паводле гэтага запыту нічога не знойдзена.','Спампаваны файл можна адкрыць без інтэрнэту.','Не ўдалося спампаваць файл. Адкрыйце старонку ў браўзеры і паспрабуйце зноў.'],
-  kk:['Таңдаулыға','Сақталды','Жүктеп алу','Орындалды','Таңдаулы','Әзірге ештеңе сақталмады','Жаднаманы не жағдайды ашып, «Таңдаулыға» басыңыз.','Таңдаулыда іздеу нәтижесі жоқ.','Жүктелген файлды интернетсіз ашуға болады.','Жүктеу мүмкін болмады. Бетті браузерде ашып, қайталап көріңіз.'],
+  kk:['Таңдаулыға','Сақталды','Жүктеп алу','Орындалды','Таңдаулы','Әзірге ештеңе сақталмады','Жадынаманы не жағдайды ашып, «Таңдаулыға» басыңыз.','Таңдаулыда іздеу нәтижесі жоқ.','Жүктелген файлды интернетсіз ашуға болады.','Жүктеу мүмкін болмады. Бетті браузерде ашып, қайталап көріңіз.'],
   ky:['Тандалмаларга','Сакталды','Жүктөө','Аткарылды','Тандалмалар','Азырынча эч нерсе сакталган жок','Эскертмени же кырдаалды ачып, «Тандалмаларга» басыңыз.','Тандалмаларда бул сурам боюнча маалымат жок.','Жүктөлгөн файлды интернетсиз ачсаңыз болот.','Файл жүктөлгөн жок. Баракты браузерде ачып, кайра аракет кылыңыз.']
   };
   const names = () => language[I18N.language] || language.ru;
